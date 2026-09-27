@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Masuk ke akun Kopi Kita — Nusantara Roasters. Nikmati kopi premium dari berbagai daerah di Indonesia.">
+    <meta name="theme-color" content="#1A110B">
+
+    <title>{{ if .Title }}{{ .Title }}{{ else }}Masuk{{ end }} — Kopi Kita</title>
+
+    <link rel="icon" type="image/svg+xml" href="/static/Screenshot%202026-09-17%20124847.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="/static/Screenshot%202026-09-17%20124847.svg">
+    <link rel="apple-touch-icon" href="/static/kopi3.jpg">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+
+    <style>
+        :root {
+            --espresso:      #1A110B;
+            --roast:         #6B4423;
+            --roast-hover:   #55341A;
+            --crema:         #C9A961;
+            --gold:          #D4AF5E;
+            --gold-soft:     #E5C88A;
+
+            --cream:         #FAF5EE;
+            --surface:       #FFFFFF;
+            --surface-2:     #F9F3EA;
+
+            --text:          #1A110B;
+            --text-soft:     #5E5047;
+            --text-muted:    #8C7E72;
+
+            --line:          #EADFD1;
+            --line-strong:   #D8C7B2;
+
+            --danger:        #B3423A;
+            --danger-bg:     #FBEDEB;
+
+            --r-sm:   10px;
+            --r-md:   14px;
+            --r-lg:   20px;
+            --r-pill: 999px;
+
+            --shadow-sm: 0 2px 8px -3px rgba(26,17,11,.10), 0 1px 2px rgba(26,17,11,.04);
+
+            --font-display: "Playfair Display", Georgia, serif;
+            --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+            --ease: cubic-bezier(.22, .61, .36, 1);
+            --dur: .25s;
+
+            --logo-size: 120px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { -webkit-text-size-adjust: 100%; overflow-x: clip; background: var(--cream); }
+
+        body {
+            min-height: 100svh;
+            background: var(--cream);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            line-height: 1.6;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img, svg { display: block; max-width: 100%; }
+        img { height: auto; }
+        button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+        a { color: inherit; text-decoration: none; }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -.015em;
+            color: var(--text);
+        }
+
+        :focus-visible { outline: 2px solid var(--roast); outline-offset: 3px; border-radius: 6px; }
+        ::selection { background: var(--roast); color: #fff; }
+
+        /* LAYOUT */
+        .login-page {
+            min-height: 100svh;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            background: var(--cream);
+        }
+
+        /* LEFT PANEL */
+        .brand-panel {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background-color: var(--espresso);
+            background-image: url('/static/kopi2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #FFFFFF;
+            padding: clamp(2rem, 4.5vw, 3.5rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 2.5rem;
+            min-height: 100svh;
+        }
+
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(90% 70% at 25% 20%, rgba(20,12,7,.35) 0%, rgba(20,12,7,.72) 55%, rgba(20,12,7,.94) 100%),
+                linear-gradient(180deg, rgba(20,12,7,.55) 0%, rgba(20,12,7,.35) 40%, rgba(20,12,7,.88) 100%);
+        }
+
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+            background-size: 3px 3px;
+            opacity: .4;
+            pointer-events: none;
+        }
+
+        /* BRAND LINK */
+        .brand-top {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            min-width: 0;
+            color: inherit;
+            transition: transform var(--dur) var(--ease);
+        }
+        .brand:hover {
+            transform: translateY(-1px);
+        }
+
+        .brand-logo {
+            flex: none;
+            width: var(--logo-size);
+            height: var(--logo-size);
+            object-fit: contain;
+            object-position: center;
+            filter: drop-shadow(0 8px 28px rgba(0,0,0,.65));
+            transition: filter var(--dur) var(--ease);
+        }
+        .brand:hover .brand-logo {
+            filter: drop-shadow(0 12px 34px rgba(0,0,0,.75));
+        }
+
+        .brand-meta { display: flex; flex-direction: column; min-width: 0; }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.875rem, 1.2rem + 1.8vw, 2.5rem);
+            line-height: 1.05;
+            letter-spacing: -.02em;
+            color: #FFFFFF;
+            text-shadow: 0 2px 24px rgba(0,0,0,.55);
+            white-space: nowrap;
+        }
+
+        /* TAGLINE — PUTIH */
+        .brand-tagline {
+            font-family: var(--font-body);
+            font-size: .6875rem;
+            font-weight: 700;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            margin-top: 8px;
+            white-space: nowrap;
+            text-shadow: 0 1px 12px rgba(0,0,0,.55);
+            transition: opacity var(--dur) var(--ease);
+        }
+        .brand:hover .brand-tagline {
+            opacity: .9;
+        }
+
+        .brand-hero {
+            position: relative;
+            max-width: 560px;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .brand-hero__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .55rem 1.05rem .55rem .85rem;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: var(--r-pill);
+            background: rgba(255,255,255,.08);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            color: #F4E7D3;
+            font-size: .6875rem;
+            font-weight: 700;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+        .brand-hero__eyebrow .dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212,175,94,.3);
+            flex: none;
+        }
+
+        .brand-hero h1 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
+            line-height: 1.05;
+            letter-spacing: -.025em;
+            color: #FFFFFF;
+            text-shadow: 0 3px 40px rgba(0,0,0,.55);
+        }
+        .brand-hero h1 .accent {
+            color: var(--gold);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .brand-hero p {
+            color: rgba(255,255,255,.88);
+            font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
+            line-height: 1.7;
+            max-width: 48ch;
+        }
+
+        .brand-foot {
+            position: relative;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,.14);
+        }
+
+        .brand-foot__copy { color: rgba(255,255,255,.62); font-size: .75rem; }
+
+        /* RIGHT PANEL */
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(1.75rem, 5vw, 3.5rem);
+            background: var(--cream);
+            min-height: 100svh;
+            position: relative;
+        }
+
+        .form-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(60% 50% at 100% 0%, rgba(201,169,97,.07) 0%, transparent 60%),
+                radial-gradient(60% 50% at 0% 100%, rgba(107,68,35,.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .form-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .form-brand {
+            display: none;
+            align-items: center;
+            gap: .85rem;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+        .form-brand__logo {
+            flex: none;
+            width: 72px; height: 72px;
+            object-fit: contain;
+        }
+        .form-brand__meta { display: flex; flex-direction: column; }
+        .form-brand__name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+            line-height: 1;
+        }
+        .form-brand__tag {
+            font-family: var(--font-body);
+            font-size: .5625rem;
+            font-weight: 700;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--roast);
+            margin-top: 5px;
+        }
+
+        .form-head { display: grid; gap: .65rem; margin-bottom: 1.6rem; }
+        .form-head__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            font-family: var(--font-body);
+            font-size: .6875rem;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--roast);
+        }
+        .form-head__eyebrow::before {
+            content: ""; width: 24px; height: 1px;
+            background: currentColor; opacity: .6;
+        }
+        .form-head h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+        }
+        .form-head p { color: var(--text-muted); font-size: .9375rem; }
+
+        /* ERROR */
+        .error-message {
+            display: flex;
+            align-items: flex-start;
+            gap: .8rem;
+            padding: 1rem 1.1rem;
+            margin-bottom: 1.35rem;
+            border-radius: var(--r-md);
+            background: var(--danger-bg);
+            border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent);
+            color: var(--danger);
+            font-size: .875rem;
+        }
+        .error-message__icon {
+            flex: none;
+            display: inline-grid; place-items: center;
+            width: 24px; height: 24px; border-radius: var(--r-pill);
+            background: color-mix(in srgb, var(--danger) 18%, transparent);
+        }
+        .error-message__icon i { font-size: .8125rem; }
+        .error-message__body strong { display: block; font-weight: 700; margin-bottom: 2px; }
+
+        /* FIELDS */
+        .field { display: grid; gap: .5rem; margin-bottom: 1.15rem; }
+        .field__label {
+            font-family: var(--font-body);
+            font-size: .8125rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .field__label .req { color: var(--danger); margin-left: 2px; }
+        .field__control { position: relative; display: flex; align-items: center; }
+        .field__icon {
+            position: absolute;
+            left: 1.1rem; top: 50%;
+            transform: translateY(-50%);
+            font-size: .9375rem;
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: color var(--dur) var(--ease);
+        }
+        .field__input {
+            width: 100%;
+            min-height: 56px;
+            padding: 1rem 1.1rem 1rem 3rem;
+            border-radius: var(--r-md);
+            border: 1px solid var(--line-strong);
+            background: var(--surface);
+            color: var(--text);
+            font: inherit;
+            font-size: .9375rem;
+            transition: border-color var(--dur) var(--ease),
+                        box-shadow var(--dur) var(--ease);
+        }
+        .field__input::placeholder { color: var(--text-muted); opacity: .85; }
+        .field__input:hover {
+            border-color: color-mix(in srgb, var(--roast) 42%, var(--line-strong));
+        }
+        .field__input:focus {
+            outline: none;
+            border-color: var(--roast);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--roast) 18%, transparent);
+        }
+        .field__control:focus-within .field__icon { color: var(--roast); }
+        .field__input.has-toggle { padding-right: 3.5rem; }
+        .field__toggle {
+            position: absolute;
+            right: .55rem; top: 50%;
+            transform: translateY(-50%);
+            display: grid; place-items: center;
+            width: 42px; height: 42px;
+            border-radius: var(--r-sm);
+            color: var(--text-muted);
+            transition: background-color var(--dur) var(--ease),
+                        color var(--dur) var(--ease);
+        }
+        .field__toggle:hover { background: var(--surface-2); color: var(--text); }
+        .field__toggle i { font-size: 1rem; }
+
+        /* ROW: remember + forgot */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem 1rem;
+            margin: .3rem 0 1.6rem;
+        }
+
+        .checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            cursor: pointer;
+            user-select: none;
+            min-height: 32px;
+        }
+        .checkbox input {
+            position: absolute; opacity: 0; pointer-events: none;
+            width: 0; height: 0;
+        }
+        .checkbox__box {
+            position: relative; flex: none;
+            width: 20px; height: 20px;
+            border-radius: 6px;
+            border: 1.5px solid var(--line-strong);
+            background: var(--surface);
+            transition: border-color var(--dur) var(--ease),
+                        background-color var(--dur) var(--ease),
+                        box-shadow var(--dur) var(--ease);
+        }
+        .checkbox__box::after {
+            content: "";
+            position: absolute;
+            left: 50%; top: 45%;
+            width: 10px; height: 6px;
+            border-left: 2px solid #FBF7F0;
+            border-bottom: 2px solid #FBF7F0;
+            transform: translate(-50%, -50%) rotate(-45deg) scale(0);
+            transition: transform .2s var(--ease);
+        }
+        .checkbox input:checked + .checkbox__box {
+            background: var(--roast);
+            border-color: var(--roast);
+        }
+        .checkbox input:checked + .checkbox__box::after {
+            transform: translate(-50%, -55%) rotate(-45deg) scale(1);
+        }
+        .checkbox input:focus-visible + .checkbox__box {
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--roast) 22%, transparent);
+        }
+        .checkbox__label {
+            font-size: .875rem;
+            color: var(--text-soft);
+            font-weight: 500;
+            transition: color var(--dur) var(--ease);
+        }
+        .checkbox:hover .checkbox__label { color: var(--text); }
+
+        .form-link {
+            font-size: .875rem;
+            font-weight: 600;
+            color: var(--roast);
+            transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+            text-decoration: underline;
+            text-decoration-color: transparent;
+            text-underline-offset: 3px;
+            padding: .35rem .15rem;
+        }
+        .form-link:hover {
+            color: var(--roast-hover);
+            text-decoration-color: currentColor;
+        }
+
+        /* SUBMIT */
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .6rem;
+            width: 100%;
+            min-height: 56px;
+            padding: 1.05rem 1.5rem;
+            border-radius: var(--r-md);
+            border: 1px solid transparent;
+            background: var(--espresso);
+            color: #F5EFE6;
+            font-family: var(--font-body);
+            font-size: .9375rem;
+            font-weight: 600;
+            letter-spacing: .02em;
+            cursor: pointer;
+            transition: background-color var(--dur) var(--ease),
+                        transform .18s var(--ease),
+                        box-shadow var(--dur) var(--ease);
+            box-shadow: 0 14px 28px -14px rgba(26,17,11,.5);
+        }
+        .btn-submit:hover {
+            background: var(--roast);
+            transform: translateY(-1px);
+            box-shadow: 0 20px 36px -16px rgba(26,17,11,.55);
+        }
+        .btn-submit:active { transform: translateY(1px); }
+        .btn-submit i.fa-arrow-right {
+            font-size: .8125rem;
+            transition: transform var(--dur) var(--ease);
+        }
+        .btn-submit:hover i.fa-arrow-right { transform: translateX(3px); }
+        .btn-submit.is-loading { pointer-events: none; opacity: .92; }
+        .btn-submit .spinner {
+            display: none;
+            width: 16px; height: 16px; border-radius: 50%;
+            border: 2px solid rgba(255,255,255,.35);
+            border-top-color: #FFFFFF;
+            animation: spin .7s linear infinite;
+        }
+        .btn-submit.is-loading .spinner { display: inline-block; }
+        .btn-submit.is-loading .btn-submit__label,
+        .btn-submit.is-loading .btn-submit__icon { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* DIVIDER */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.6rem 0 1.3rem;
+            color: var(--text-muted);
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+        .divider::before,
+        .divider::after {
+            content: ""; flex: 1; height: 1px; background: var(--line);
+        }
+
+        .register-prompt {
+            text-align: center;
+            color: var(--text-soft);
+            font-size: .9375rem;
+        }
+        .register-prompt a {
+            color: var(--roast);
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-color: transparent;
+            text-underline-offset: 3px;
+            transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+            margin-left: .35rem;
+        }
+        .register-prompt a:hover {
+            color: var(--roast-hover);
+            text-decoration-color: currentColor;
+        }
+
+        .back-home {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--line);
+        }
+        .back-home a {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            color: var(--text-muted);
+            font-size: .875rem;
+            font-weight: 500;
+            padding: .55rem .95rem;
+            border-radius: var(--r-pill);
+            transition: color var(--dur) var(--ease),
+                        background-color var(--dur) var(--ease);
+        }
+        .back-home a:hover { color: var(--roast); background: var(--surface-2); }
+        .back-home a i {
+            font-size: .8125rem;
+            transition: transform var(--dur) var(--ease);
+        }
+        .back-home a:hover i { transform: translateX(-3px); }
+
+        /* RESPONSIVE */
+        @media (min-width: 1024px) {
+            .login-page { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+            .brand-panel, .form-panel { min-height: 100svh; }
+        }
+        @media (min-width: 1440px) {
+            .login-page { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+            .form-wrap { max-width: 500px; }
+            :root { --logo-size: 130px; }
+        }
+        @media (min-width: 1600px) { :root { --logo-size: 140px; } }
+        @media (min-width: 1920px) { :root { --logo-size: 150px; } }
+
+        @media (max-width: 1023px) {
+            :root { --logo-size: 110px; }
+            .login-page { grid-template-columns: minmax(0, 1fr); }
+            .brand-panel {
+                min-height: auto;
+                padding: clamp(2rem, 6vw, 3rem) clamp(1.5rem, 5vw, 2.5rem);
+                gap: 2rem;
+            }
+            .brand-hero { max-width: 660px; }
+            .form-panel {
+                min-height: auto;
+                padding: clamp(2rem, 6vw, 3rem) clamp(1.25rem, 5vw, 2rem);
+            }
+            .form-wrap { max-width: 540px; }
+        }
+
+        @media (max-width: 900px) { :root { --logo-size: 104px; } }
+        @media (max-width: 820px) { :root { --logo-size: 100px; } }
+
+        @media (max-width: 767px) {
+            :root { --logo-size: 88px; }
+            .brand-panel { padding: 1.75rem 1.25rem 2rem; gap: 1.75rem; }
+            .brand-name { font-size: 1.5rem; }
+            .brand-tagline { font-size: .5625rem; }
+            .form-panel { padding: 1.75rem 1.25rem 2.5rem; }
+            .form-brand { display: inline-flex; }
+            .field__input { min-height: 54px; font-size: 1rem; }
+            .btn-submit   { min-height: 54px; }
+        }
+
+        @media (max-width: 480px) {
+            :root { --logo-size: 80px; }
+        }
+
+        @media (max-width: 400px) {
+            :root { --logo-size: 72px; }
+            .field__input {
+                padding: .95rem .9rem .95rem 2.8rem;
+                font-size: 1rem;
+            }
+            .field__input.has-toggle { padding-right: 3.15rem; }
+            .field__icon { left: 1rem; font-size: .875rem; }
+            .field__toggle { width: 38px; height: 38px; right: .5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="login-page">
+
+    <!-- LEFT: BRANDING -->
+    <section class="brand-panel" aria-label="Tentang Kopi Kita">
+        <div class="brand-top">
+            <a href="/" class="brand" aria-label="Kopi Kita — Nusantara Roasters, kembali ke beranda">
+                <img
+                    class="brand-logo"
+                    src="/static/Screenshot%202026-09-17%20124847.svg"
+                    alt="Logo Kopi Kita"
+                    width="300" height="300"
+                    decoding="async"
+                    onerror="this.onerror=null; this.src='/static/kopi3.jpg';">
+
+                <span class="brand-meta">
+                    <span class="brand-name">Kopi Kita</span>
+                    <span class="brand-tagline">Nusantara Roasters</span>
+                </span>
+            </a>
+        </div>
+
+        <div class="brand-hero">
+            <span class="brand-hero__eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                Nusantara Roasters
+            </span>
+
+            <h1>Temukan Rasa <span class="accent">Kopi Nusantara</span></h1>
+
+            <p>
+                Secangkir cerita dari berbagai daerah di Indonesia — dipanggang
+                segar setiap minggu, dikirim ke seluruh Nusantara.
+            </p>
+        </div>
+
+        <div class="brand-foot">
+            <p class="brand-foot__copy">
+                &copy; 2026 Kopi Kita. Seluruh hak cipta dilindungi.
+            </p>
+        </div>
+    </section>
+
+    <!-- RIGHT: LOGIN FORM -->
+    <section class="form-panel" aria-label="Formulir masuk">
+
+        <div class="form-wrap">
+
+            <a href="/" class="form-brand" aria-label="Kopi Kita — Nusantara Roasters, kembali ke beranda">
+                <img class="form-brand__logo"
+                     src="/static/Screenshot%202026-09-17%20124847.svg"
+                     alt="Logo Kopi Kita"
+                     width="200" height="200"
+                     decoding="async"
+                     onerror="this.onerror=null; this.src='/static/kopi3.jpg';">
+                <span class="form-brand__meta">
+                    <span class="form-brand__name">Kopi Kita</span>
+                    <span class="form-brand__tag">Nusantara Roasters</span>
+                </span>
+            </a>
+
+            <header class="form-head">
+                <span class="form-head__eyebrow">Masuk Akun</span>
+                <h2>Selamat datang kembali</h2>
+                <p>Masuk untuk melanjutkan pesanan dan menikmati kopi pilihanmu.</p>
+            </header>
+
+            {{ if .Error }}
+            <div class="error-message" role="alert" aria-live="assertive">
+                <span class="error-message__icon" aria-hidden="true">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </span>
+                <div class="error-message__body">
+                    <strong>Gagal masuk</strong>
+                    <span>{{ .Error }}</span>
+                </div>
+            </div>
+            {{ end }}
+
+            {{ if .Success }}
+            <div class="success-message" role="status" aria-live="polite">
+                <span class="success-message__icon" aria-hidden="true">
+                    <i class="fa-solid fa-circle-check"></i>
+                </span>
+                <div class="success-message__body">
+                    <strong>Berhasil</strong>
+                    <span>{{ .Success }}</span>
+                </div>
+            </div>
+            {{ end }}
+
+            <form action="/login/proses" method="POST" id="loginForm" novalidate>
+
+                <!-- EMAIL -->
+                <div class="field">
+                    <label class="field__label" for="email">
+                        Email <span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <div class="field__control">
+                        <i class="fa-regular fa-envelope field__icon" aria-hidden="true"></i>
+                        <input
+                            class="field__input"
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Masukkan email Anda"
+                            autocomplete="email"
+                            required
+                            autofocus>
+                    </div>
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="field">
+                    <label class="field__label" for="password">
+                        Password <span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <div class="field__control">
+                        <i class="fa-solid fa-lock field__icon" aria-hidden="true"></i>
+                        <input
+                            class="field__input has-toggle"
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Masukkan password Anda"
+                            autocomplete="current-password"
+                            required>
+                        <button class="field__toggle"
+                                type="button"
+                                id="togglePassword"
+                                aria-label="Tampilkan password"
+                                aria-pressed="false"
+                                aria-controls="password">
+                            <i class="fa-regular fa-eye" id="togglePasswordIcon" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- REMEMBER + FORGOT -->
+                <div class="form-row">
+                    <label class="checkbox" for="remember">
+                        <input type="checkbox" id="remember" name="remember" value="1">
+                        <span class="checkbox__box" aria-hidden="true"></span>
+                        <span class="checkbox__label">Ingat saya</span>
+                    </label>
+
+                    <a class="form-link" href="/lupa-password">Lupa password?</a>
+                </div>
+
+                <!-- SUBMIT -->
+                <button class="btn-submit" type="submit" id="submitBtn">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span class="btn-submit__label">Masuk</span>
+                    <i class="fa-solid fa-arrow-right btn-submit__icon" aria-hidden="true"></i>
+                </button>
+
+            </form>
+
+            <div class="divider" aria-hidden="true">Belum punya akun?</div>
+
+            <p class="register-prompt">
+                <a href="/register">Daftar sekarang</a>
+            </p>
+
+            <div class="back-home">
+                <a href="/">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    Kembali ke Beranda
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+(function () {
+    'use strict';
+    var doc = document;
+    var form       = doc.getElementById('loginForm');
+    var submitBtn  = doc.getElementById('submitBtn');
+    var togglePw   = doc.getElementById('togglePassword');
+    var toggleIcon = doc.getElementById('togglePasswordIcon');
+    var pwInput    = doc.getElementById('password');
+
+    if (togglePw && pwInput) {
+        togglePw.addEventListener('click', function () {
+            var isHidden = pwInput.type === 'password';
+            pwInput.type = isHidden ? 'text' : 'password';
+            togglePw.setAttribute('aria-pressed', String(isHidden));
+            togglePw.setAttribute('aria-label',
+                isHidden ? 'Sembunyikan password' : 'Tampilkan password');
+            if (toggleIcon) {
+                toggleIcon.classList.toggle('fa-eye', !isHidden);
+                toggleIcon.classList.toggle('fa-eye-slash', isHidden);
+            }
+            pwInput.focus();
+        });
+    }
+
+    if (form && submitBtn) {
+        form.addEventListener('submit', function () {
+            if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+                return;
+            }
+            submitBtn.classList.add('is-loading');
+            submitBtn.setAttribute('aria-busy', 'true');
+        });
+    }
+}());
+</script>
+
+</body>
+</html>

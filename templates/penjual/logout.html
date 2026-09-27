@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Logout - Kopi Kita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(145deg, #fdf6ee 0%, #f3e4d2 100%);
+            padding: 1rem;
+            overflow: hidden;
+        }
+
+        /* ================= DEKORATIF BACKGROUND ================= */
+
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(139, 69, 19, 0.05);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: -80px;
+            right: -80px;
+        }
+
+        .bg-circle:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            bottom: -120px;
+            left: -120px;
+            background: rgba(160, 82, 45, 0.06);
+        }
+
+        /* ================= WELCOME CARD ================= */
+
+        .welcome-msg {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 2.5rem 3rem;
+            box-shadow: 0 20px 50px rgba(62, 39, 35, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            max-width: 420px;
+            width: 100%;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .welcome-msg h2 {
+            font-weight: 600;
+            font-size: 1.6rem;
+            color: #3e2723;
+            letter-spacing: -0.02em;
+        }
+
+        .welcome-msg p {
+            color: #6d4c41;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .loader-dots {
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .loader-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #8b4513;
+            margin: 0 4px;
+            animation: bounce 1.4s infinite both;
+        }
+
+        .loader-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loader-dots span:nth-child(2) { animation-delay: -0.16s; }
+        .loader-dots span:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ================= MODAL OVERLAY ================= */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(62, 39, 35, 0.35);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ================= MODAL BOX ================= */
+
+        .modal-box {
+            background: #fff;
+            border-radius: 28px;
+            padding: 2rem 1.75rem 1.5rem;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(62, 39, 35, 0.25);
+            transform: translateY(30px) scale(0.94);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+        }
+
+        .modal-overlay.show .modal-box {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        /* ================= ICON CONTAINER ================= */
+
+        .modal-icon-wrap {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 1.25rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-icon-wrap svg {
+            width: 88px;
+            height: 88px;
+            display: block;
+        }
+
+        /* ---------- QUESTION ICON (tanda tanya) ---------- */
+
+        .icon-question .icon-circle {
+            fill: none;
+            stroke: #8b4513;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 151;
+            stroke-dashoffset: 151;
+            animation: drawCircle 0.6s ease forwards;
+        }
+
+        .icon-question .icon-mark {
+            fill: none;
+            stroke: #8b4513;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 60;
+            stroke-dashoffset: 60;
+            animation: drawMark 0.5s 0.5s ease forwards;
+        }
+
+        /* ---------- SUCCESS ICON (centang) ---------- */
+
+        .icon-success .icon-circle {
+            fill: none;
+            stroke: #16a34a;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 151;
+            stroke-dashoffset: 151;
+            animation: drawCircle 0.6s ease forwards;
+        }
+
+        .icon-success .icon-mark {
+            fill: none;
+            stroke: #16a34a;
+            stroke-width: 5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: drawCheck 0.5s 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        /* ---------- ERROR ICON (silang) ---------- */
+
+        .icon-error .icon-circle {
+            fill: none;
+            stroke: #dc2626;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 151;
+            stroke-dashoffset: 151;
+            animation: drawCircle 0.6s ease forwards;
+        }
+
+        .icon-error .icon-mark {
+            fill: none;
+            stroke: #dc2626;
+            stroke-width: 5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: drawCheck 0.5s 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        /* ---------- ANIMASI SVG ---------- */
+
+        @keyframes drawCircle {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes drawMark {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes drawCheck {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* ---------- PULSE RING (untuk success) ---------- */
+
+        .icon-success::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 3px solid #16a34a;
+            opacity: 0;
+            animation: pulseRing 1s 0.9s ease-out 1;
+            pointer-events: none;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.5);
+            }
+        }
+
+        /* ================= TITLE & TEXT ================= */
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #3e2723;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .modal-text {
+            font-size: 0.95rem;
+            color: #6d4c41;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ================= ACTIONS ================= */
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.7rem 1.75rem;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+            min-width: 110px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-confirm {
+            background: #dc3545;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-confirm:hover:not(:disabled) {
+            background: #c82333;
+        }
+
+        .btn-cancel {
+            background: #64748b;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(100, 116, 139, 0.3);
+        }
+
+        .btn-cancel:hover:not(:disabled) {
+            background: #556075;
+        }
+
+        .btn-ok {
+            background: #8b4513;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+        }
+
+        .btn-ok:hover:not(:disabled) {
+            background: #7a3a0f;
+        }
+
+        /* ================= RESPONSIF ================= */
+
+        @media (max-width: 480px) {
+            .welcome-msg {
+                padding: 1.8rem 1.5rem;
+            }
+
+            .modal-box {
+                padding: 1.75rem 1.25rem 1.25rem;
+            }
+
+            .modal-actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Lingkaran dekoratif -->
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+
+    <!-- Pesan sambutan -->
+    <div class="welcome-msg" id="welcome">
+        <h2>☕ Kopi Kita</h2>
+        <p>
+            {{if .Penjual}}
+                Halo, {{.Penjual.Nama}} — memuat konfirmasi logout...
+            {{else}}
+                Memuat konfirmasi logout...
+            {{end}}
+        </p>
+        <div class="loader-dots">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- ================= MODAL ================= -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box" id="modalBox">
+
+            <!-- ICON WRAP — SVG akan dirender di sini oleh JS -->
+            <div class="modal-icon-wrap" id="modalIconWrap"></div>
+
+            <h2 class="modal-title" id="modalTitle">Apakah Anda yakin?</h2>
+            <p class="modal-text" id="modalText">Anda akan keluar dari akun Kopi Kita.</p>
+
+            <div class="modal-actions" id="modalActions">
+                <button class="btn btn-cancel" id="btnCancel" type="button">Batal</button>
+                <button class="btn btn-confirm" id="btnConfirm" type="button">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            var welcome = document.getElementById('welcome');
+            var overlay = document.getElementById('modalOverlay');
+            var titleEl = document.getElementById('modalTitle');
+            var textEl = document.getElementById('modalText');
+            var iconWrap = document.getElementById('modalIconWrap');
+            var actionsEl = document.getElementById('modalActions');
+
+            // --------------------------------------------------------------
+            // SVG TEMPLATES
+            // --------------------------------------------------------------
+
+            var ICON_QUESTION =
+                '<svg class="icon-question" viewBox="0 0 64 64">' +
+                '  <circle class="icon-circle" cx="32" cy="32" r="24"/>' +
+                '  <path class="icon-mark" d="M24 24 Q24 17 32 17 Q40 17 40 24 Q40 29 32 33 L32 38"/>' +
+                '  <circle class="icon-mark" cx="32" cy="45" r="0.5" stroke-width="6" stroke-linecap="round"/>' +
+                '</svg>';
+
+            var ICON_SUCCESS =
+                '<svg class="icon-success" viewBox="0 0 64 64">' +
+                '  <circle class="icon-circle" cx="32" cy="32" r="24"/>' +
+                '  <path class="icon-mark" d="M20 33 L29 42 L45 24"/>' +
+                '</svg>';
+
+            var ICON_ERROR =
+                '<svg class="icon-error" viewBox="0 0 64 64">' +
+                '  <circle class="icon-circle" cx="32" cy="32" r="24"/>' +
+                '  <path class="icon-mark" d="M23 23 L41 41 M41 23 L23 41"/>' +
+                '</svg>';
+
+            // --------------------------------------------------------------
+            // SET ICON (reset animasi dengan reflow)
+            // --------------------------------------------------------------
+
+            function setIcon(svgString) {
+                // Ganti isi wrapper
+                iconWrap.innerHTML = svgString;
+
+                // Force reflow supaya animasi SVG di-restart dari awal
+                var svg = iconWrap.firstElementChild;
+                if (svg) {
+                    // eslint-disable-next-line no-unused-expressions
+                    svg.getBoundingClientRect();
+                }
+            }
+
+            // --------------------------------------------------------------
+            // BUKA / TUTUP MODAL
+            // --------------------------------------------------------------
+
+            function openModal() {
+                overlay.classList.add('show');
+            }
+
+            function closeModal(callback) {
+                overlay.classList.remove('show');
+                setTimeout(function() {
+                    if (typeof callback === 'function') callback();
+                }, 300);
+            }
+
+            // --------------------------------------------------------------
+            // STATE: LOADING
+            // --------------------------------------------------------------
+
+            function showLoading() {
+                setIcon(ICON_QUESTION);
+                titleEl.textContent = 'Memproses...';
+                textEl.textContent = 'Mohon tunggu sebentar.';
+                actionsEl.style.visibility = 'hidden';
+            }
+
+            // --------------------------------------------------------------
+            // STATE: SUKSES (dengan animasi centang)
+            // --------------------------------------------------------------
+
+            function showSuccess() {
+                setIcon(ICON_SUCCESS);
+                titleEl.textContent = 'Logout Berhasil!';
+                textEl.textContent = 'Anda telah keluar dari akun. Sampai jumpa lagi!';
+                actionsEl.innerHTML = '';
+                actionsEl.style.visibility = 'visible';
+            }
+
+            // --------------------------------------------------------------
+            // STATE: ERROR (dengan animasi silang)
+            // --------------------------------------------------------------
+
+            function showError() {
+                setIcon(ICON_ERROR);
+                titleEl.textContent = 'Terjadi Kesalahan';
+                textEl.textContent = 'Gagal logout, silakan coba lagi.';
+
+                actionsEl.innerHTML =
+                    '<button class="btn btn-ok" id="btnOk" type="button">OK</button>';
+                actionsEl.style.visibility = 'visible';
+
+                document.getElementById('btnOk').addEventListener('click', function() {
+                    closeModal(function() {
+                        window.history.back();
+                    });
+                });
+            }
+
+            // --------------------------------------------------------------
+            // PROSES LOGOUT
+            // --------------------------------------------------------------
+
+            function doLogout() {
+                var btnConfirm = document.getElementById('btnConfirm');
+                var btnCancel = document.getElementById('btnCancel');
+
+                if (btnConfirm) btnConfirm.disabled = true;
+                if (btnCancel) btnCancel.disabled = true;
+
+                showLoading();
+
+                fetch('/penjual/logout?confirm=1', {
+                        method: 'GET',
+                        headers: { 'Accept': 'application/json' },
+                        credentials: 'same-origin'
+                    })
+                    .then(function(res) {
+                        if (!res.ok) throw new Error('Gagal logout');
+                        return res.json();
+                    })
+                    .then(function(data) {
+                        if (data && data.status === 'success') {
+                            showSuccess();
+                            setTimeout(function() {
+                                window.location.replace('/login');
+                            }, 2000);
+                        } else {
+                            throw new Error('Respons tidak valid');
+                        }
+                    })
+                    .catch(function() {
+                        showError();
+                    });
+            }
+
+            // --------------------------------------------------------------
+            // EVENT LISTENER
+            // --------------------------------------------------------------
+
+            document.getElementById('btnConfirm').addEventListener('click', doLogout);
+
+            document.getElementById('btnCancel').addEventListener('click', function() {
+                closeModal(function() {
+                    window.history.back();
+                });
+            });
+
+            // --------------------------------------------------------------
+            // MUNCULKAN MODAL SETELAH WELCOME CARD FADE OUT
+            // --------------------------------------------------------------
+
+            window.addEventListener('DOMContentLoaded', function() {
+                setTimeout(function() {
+                    welcome.style.opacity = '0';
+                    welcome.style.transform = 'scale(0.96)';
+
+                    setTimeout(function() {
+                        welcome.style.display = 'none';
+                        // Set ikon pertama kali (question) & buka modal
+                        setIcon(ICON_QUESTION);
+                        openModal();
+                    }, 350);
+                }, 300);
+            });
+        })();
+    </script>
+</body>
+
+</html>

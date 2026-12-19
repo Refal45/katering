@@ -24,7 +24,7 @@ const (
 	dbPassword = "" // XAMPP default: kosong
 	dbHost     = "127.0.0.1"
 	dbPort     = "3306" // ubah ke "3307" jika MySQL Anda di port 3307
-	dbName     = "penjualan_kopi"
+	dbName     = "katering"
 
 	dbMaxOpenConns    = 25
 	dbMaxIdleConns    = 10

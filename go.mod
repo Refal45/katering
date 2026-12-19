@@ -1,4 +1,4 @@
-module kopi-go
+module katering-go
 
 go 1.27.1
 

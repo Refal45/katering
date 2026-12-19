@@ -8,6 +8,12 @@
     <meta name="description" content="{{.Description}}">
     <title>{{.Title}} | DapurDana</title>
 
+    <link rel="icon" type="image/png" href="/static/dapur.png">
+    <link rel="apple-touch-icon" href="/static/dapur.png">
+    <meta property="og:image" content="/static/dapur.png">
+    <meta property="og:title" content="{{.Title}} | DapurDana">
+    <meta property="og:description" content="{{.Description}}">
+
     <script>
         (function () {
             try {
@@ -71,6 +77,10 @@
 
             --pos: #22A06B;
 
+            --warn-soft: rgba(245, 158, 11, .12);
+            --warn-line: rgba(245, 158, 11, .35);
+            --warn-text: #F59E0B;
+
             --header-bg: rgba(11, 18, 32, .88);
             --shadow: 0 1px 2px rgba(0, 0, 0, .30),
                       0 28px 56px -28px rgba(0, 0, 0, .70);
@@ -99,6 +109,10 @@
             --bar-fill: rgba(22, 119, 255, .18);
 
             --pos: #16865B;
+
+            --warn-soft: rgba(217, 119, 6, .10);
+            --warn-line: rgba(217, 119, 6, .30);
+            --warn-text: #B45309;
 
             --header-bg: rgba(255, 255, 255, .90);
             --shadow: 0 1px 2px rgba(16, 24, 40, .04),
@@ -131,7 +145,7 @@
         h1, h2, h3, h4, p, ul, ol, figure { margin: 0; padding: 0; }
         ul, ol { list-style: none; }
         a { color: inherit; text-decoration: none; }
-        svg { max-width: 100%; }
+        svg, img { max-width: 100%; }
 
         :focus-visible {
             outline: 2px solid var(--accent);
@@ -277,10 +291,13 @@
             flex-shrink: 0;
         }
 
+        /* Logo image (dari /static/dapur.png) */
         .dd-logo {
             display: block;
-            width: 32px;
-            height: 32px;
+            width: 108px;
+            height: 59px;
+            margin-inline: -34px;
+            object-fit: contain;
             flex-shrink: 0;
         }
 
@@ -689,6 +706,48 @@
         }
         .dd-app-tx-amt.is-in { color: var(--pos); }
 
+        /* APP FOOTER — ILUSTRASI */
+        .dd-app-foot {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-top: 1px solid var(--warn-line);
+            background: var(--warn-soft);
+            color: var(--warn-text);
+            font-size: 11.5px;
+            line-height: 1.5;
+        }
+        .dd-app-foot i {
+            font-size: 13px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .dd-app-foot strong {
+            font-weight: 600;
+            color: var(--warn-text);
+        }
+
+        /* BADGE ILUSTRASI DI TOP BAR */
+        .dd-app-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border: 1px solid var(--warn-line);
+            border-radius: var(--r-sm);
+            background: var(--warn-soft);
+            color: var(--warn-text);
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: .02em;
+            white-space: nowrap;
+        }
+        .dd-app-badge i {
+            font-size: 11px;
+            line-height: 1;
+        }
+
         /* ============================================================
            SECTION
            ============================================================ */
@@ -1027,7 +1086,11 @@
         }
 
         @media (max-width: 560px) {
-            .dd-app-top { padding: 10px 12px; }
+            .dd-app-top {
+                padding: 10px 12px;
+                flex-wrap: wrap;
+                row-gap: 8px;
+            }
             .dd-app-body { padding: 14px 12px 12px; }
 
             .dd-app-sum-item { padding: 0 8px; }
@@ -1040,6 +1103,15 @@
 
             .dd-app-tx-name { font-size: 12px; }
             .dd-app-tx-amt { font-size: 12px; }
+
+            .dd-app-foot { font-size: 11px; padding: 9px 12px; }
+
+            .dd-logo {
+                width: 92px;
+                height: 50px;
+                margin-inline: -29px;
+            }
+            .dd-brand-text { font-size: 16.5px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1123,20 +1195,7 @@
         <div class="dd-container dd-header-inner">
 
             <a class="dd-brand" href="/" aria-label="DapurDana — beranda">
-                <svg class="dd-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-                    <g fill="#1677FF">
-                        <circle cx="10.5" cy="13" r="5"/>
-                        <circle cx="16" cy="10.4" r="5.6"/>
-                        <circle cx="21.5" cy="13" r="5"/>
-                        <rect x="10.5" y="12.6" width="11" height="7.9"/>
-                    </g>
-                    <rect x="10" y="22" width="12" height="5" rx="1.2" fill="#1677FF"/>
-                    <g fill="#FFFFFF">
-                        <rect x="13" y="23.6" width="1" height="1.8" rx=".5"/>
-                        <rect x="15.5" y="23.6" width="1" height="1.8" rx=".5"/>
-                        <rect x="18" y="23.6" width="1" height="1.8" rx=".5"/>
-                    </g>
-                </svg>
+                <img class="dd-logo" src="/static/dapur.png" alt="" width="108" height="59" loading="eager" decoding="async">
                 <span class="dd-brand-text">Dapur<span class="dd-brand-dana">Dana</span></span>
             </a>
 
@@ -1246,7 +1305,7 @@
 
                 <!-- DASHBOARD PREVIEW -->
                 <div class="dd-app" role="img"
-                     aria-label="Pratinjau dashboard DapurDana: pemasukan Rp38.200.000, pengeluaran Rp13.350.000, saldo Rp24.850.000, grafik arus kas tujuh hari, dan daftar transaksi terbaru.">
+                     aria-label="Pratinjau tampilan dashboard DapurDana. Seluruh angka dan transaksi yang ditampilkan pada pratinjau ini hanyalah ilustrasi visual dan bukan data usaha yang valid.">
 
                     <div class="dd-app-top" aria-hidden="true">
                         <span class="dd-app-top-left">
@@ -1255,7 +1314,10 @@
                             <span class="dd-app-sep">/</span>
                             <span class="dd-app-sub">Ringkasan Usaha</span>
                         </span>
-                        <span class="dd-app-period">Desember 2026</span>
+                        <span class="dd-app-badge">
+                            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                            <span>Ilustrasi</span>
+                        </span>
                     </div>
 
                     <div class="dd-app-body" aria-hidden="true">
@@ -1326,6 +1388,12 @@
                             </li>
                         </ul>
 
+                    </div>
+
+                    <!-- FOOTER: PENANDA ILUSTRASI -->
+                    <div class="dd-app-foot" aria-hidden="true">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <span><strong>Hanya ilustrasi</strong> — data tidak valid. Angka, grafik, dan transaksi di atas bukan data usaha nyata.</span>
                     </div>
                 </div>
 
@@ -1540,20 +1608,7 @@
 
                 <div class="dd-footer-brand">
                     <a class="dd-brand" href="/" aria-label="DapurDana — beranda">
-                        <svg class="dd-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-                            <g fill="#1677FF">
-                                <circle cx="10.5" cy="13" r="5"/>
-                                <circle cx="16" cy="10.4" r="5.6"/>
-                                <circle cx="21.5" cy="13" r="5"/>
-                                <rect x="10.5" y="12.6" width="11" height="7.9"/>
-                            </g>
-                            <rect x="10" y="22" width="12" height="5" rx="1.2" fill="#1677FF"/>
-                            <g fill="#FFFFFF">
-                                <rect x="13" y="23.6" width="1" height="1.8" rx=".5"/>
-                                <rect x="15.5" y="23.6" width="1" height="1.8" rx=".5"/>
-                                <rect x="18" y="23.6" width="1" height="1.8" rx=".5"/>
-                            </g>
-                        </svg>
+                        <img class="dd-logo" src="/static/dapur.png" alt="" width="108" height="59" loading="lazy" decoding="async">
                         <span class="dd-brand-text">Dapur<span class="dd-brand-dana">Dana</span></span>
                     </a>
                     <p>Platform pembukuan digital untuk UMKM katering. Catat transaksi, pantau arus kas, dan susun laporan keuangan usaha dalam satu tempat.</p>

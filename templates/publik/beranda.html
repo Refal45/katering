@@ -1,0 +1,1749 @@
+{{define "beranda.html"}}
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1220" id="ddThemeColor">
+    <meta name="description" content="{{.Description}}">
+    <title>{{.Title}} | DapurDana</title>
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('dd-theme');
+                var prefersLight = window.matchMedia &&
+                    window.matchMedia('(prefers-color-scheme: light)').matches;
+                var theme = (saved === 'light' || saved === 'dark')
+                    ? saved
+                    : (prefersLight ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* ============================================================
+           DESIGN TOKENS
+           ============================================================ */
+        :root {
+            --r-sm: 6px;
+            --r-md: 10px;
+            --r-lg: 14px;
+
+            --container: 1180px;
+            --header-h: 68px;
+
+            --accent: #1677FF;
+            --accent-hover: #0E5FD8;
+
+            --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --font-display: 'Manrope', 'Inter', system-ui, sans-serif;
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+
+            --bg: #0B1220;
+            --bg-alt: #0E1626;
+            --surface: #172033;
+            --surface-2: #111827;
+
+            --border: #263449;
+            --border-strong: #33455F;
+
+            --text: #F8FAFC;
+            --muted: #94A3B8;
+
+            --brand-dapur: #FFFFFF;
+            --brand-dana: #1677FF;
+
+            --accent-soft: rgba(22, 119, 255, .12);
+            --accent-line: rgba(22, 119, 255, .34);
+            --bar-fill: rgba(22, 119, 255, .30);
+
+            --pos: #22A06B;
+
+            --header-bg: rgba(11, 18, 32, .88);
+            --shadow: 0 1px 2px rgba(0, 0, 0, .30),
+                      0 28px 56px -28px rgba(0, 0, 0, .70);
+            --grid-line: rgba(148, 163, 184, .14);
+        }
+
+        html[data-theme="light"] {
+            color-scheme: light;
+
+            --bg: #FFFFFF;
+            --bg-alt: #F8FAFC;
+            --surface: #FFFFFF;
+            --surface-2: #F8FAFC;
+
+            --border: #E2E8F0;
+            --border-strong: #CBD5E1;
+
+            --text: #050505;
+            --muted: #64748B;
+
+            --brand-dapur: #050505;
+            --brand-dana: #1677FF;
+
+            --accent-soft: rgba(22, 119, 255, .08);
+            --accent-line: rgba(22, 119, 255, .28);
+            --bar-fill: rgba(22, 119, 255, .18);
+
+            --pos: #16865B;
+
+            --header-bg: rgba(255, 255, 255, .90);
+            --shadow: 0 1px 2px rgba(16, 24, 40, .04),
+                      0 28px 56px -28px rgba(16, 24, 40, .18);
+            --grid-line: rgba(15, 23, 42, .08);
+        }
+
+        /* ============================================================
+           BASE
+           ============================================================ */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font);
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color .2s ease, color .2s ease;
+        }
+
+        h1, h2, h3, h4, p, ul, ol, figure { margin: 0; padding: 0; }
+        ul, ol { list-style: none; }
+        a { color: inherit; text-decoration: none; }
+        svg { max-width: 100%; }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        .dd-sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .dd-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .dd-icon--sm { width: 18px; height: 18px; }
+
+        /* ============================================================
+           LAYOUT HELPERS
+           ============================================================ */
+        .dd-container {
+            width: min(var(--container), calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .dd-skip {
+            position: absolute;
+            left: 16px;
+            top: -64px;
+            z-index: 200;
+            padding: 10px 14px;
+            border-radius: var(--r-sm);
+            background: var(--accent);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            transition: top .18s ease;
+        }
+        .dd-skip:focus { top: 12px; }
+
+        .dd-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .dd-eyebrow::before {
+            content: "";
+            width: 14px;
+            height: 1px;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+           BUTTONS
+           ============================================================ */
+        .dd-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 40px;
+            padding: 0 16px;
+            border: 1px solid transparent;
+            border-radius: var(--r-sm);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color .16s ease,
+                        border-color .16s ease,
+                        color .16s ease,
+                        transform .16s ease;
+        }
+
+        .dd-btn-lg {
+            height: 46px;
+            padding: 0 20px;
+            font-size: 14.5px;
+        }
+
+        .dd-btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        .dd-btn-primary:hover { background: var(--accent-hover); }
+
+        .dd-btn-ghost {
+            background: transparent;
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+        .dd-btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .dd-btn .dd-icon { width: 16px; height: 16px; }
+        .dd-btn i { font-size: 15px; line-height: 1; }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .dd-header {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        .dd-header-inner {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 24px;
+            height: var(--header-h);
+        }
+
+        .dd-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .dd-logo {
+            display: block;
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        .dd-brand-text {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -.02em;
+            line-height: 1;
+            color: var(--brand-dapur);
+        }
+        .dd-brand-text .dd-brand-dana { color: var(--brand-dana); }
+
+        .dd-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .dd-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: var(--r-sm);
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--muted);
+            transition: color .15s ease, background-color .15s ease;
+        }
+
+        .dd-nav-link i {
+            font-size: 15px;
+            line-height: 1;
+            color: var(--accent);
+            transition: color .15s ease;
+        }
+
+        .dd-nav-link:hover {
+            color: var(--text);
+            background: var(--surface-2);
+        }
+
+        .dd-nav-link[aria-current="location"] {
+            color: var(--text);
+            background: var(--accent-soft);
+        }
+        .dd-nav-link[aria-current="location"] i { color: var(--accent); }
+
+        .dd-header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .dd-theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--r-sm);
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            transition: border-color .16s ease, color .16s ease, background-color .16s ease;
+        }
+        .dd-theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .dd-theme-toggle i { font-size: 17px; line-height: 1; }
+
+        html[data-theme="dark"]  .dd-ic-moon { display: none; }
+        html[data-theme="light"] .dd-ic-sun  { display: none; }
+
+        .dd-menu-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--r-sm);
+            background: transparent;
+            color: var(--text);
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            transition: border-color .16s ease, color .16s ease;
+        }
+        .dd-menu-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* MOBILE MENU */
+        .dd-mobile {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            max-height: calc(100vh - var(--header-h));
+            overflow-y: auto;
+        }
+        .dd-mobile.is-open { display: block; }
+
+        .dd-mobile-nav {
+            display: flex;
+            flex-direction: column;
+            padding: 8px 0;
+        }
+
+        .dd-mobile-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 4px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14.5px;
+            font-weight: 500;
+            color: var(--text);
+            transition: color .15s ease;
+        }
+
+        .dd-mobile-link i {
+            font-size: 16px;
+            line-height: 1;
+            color: var(--accent);
+            width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .dd-mobile-link:hover,
+        .dd-mobile-link[aria-current="location"] { color: var(--accent); }
+
+        .dd-mobile-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 16px 0 22px;
+        }
+        .dd-mobile-actions .dd-btn { width: 100%; }
+
+        /* ============================================================
+           HERO
+           ============================================================ */
+        .dd-hero {
+            position: relative;
+            padding: clamp(56px, 7vw, 96px) 0 clamp(56px, 7vw, 88px);
+            background:
+                radial-gradient(680px 340px at 88% -10%, var(--accent-soft), transparent 65%),
+                var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dd-hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            align-items: center;
+            gap: clamp(32px, 5vw, 64px);
+        }
+
+        .dd-hero-copy { max-width: 560px; }
+
+        .dd-hero-title {
+            margin-top: 18px;
+            font-family: var(--font-display);
+            font-size: clamp(32px, 4vw, 50px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -.03em;
+            color: var(--text);
+        }
+        .dd-hero-title span { color: var(--accent); }
+
+        .dd-hero-lead {
+            margin-top: 20px;
+            max-width: 52ch;
+            font-size: 16.5px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .dd-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .dd-hero-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin-top: 24px;
+            max-width: 54ch;
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: var(--muted);
+        }
+        .dd-hero-note .dd-icon {
+            width: 15px;
+            height: 15px;
+            margin-top: 2px;
+            color: var(--accent);
+        }
+
+        /* ============================================================
+           APP PREVIEW
+           ============================================================ */
+        .dd-app {
+            min-width: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .dd-app-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-2);
+            font-size: 12.5px;
+        }
+
+        .dd-app-top-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--text);
+            min-width: 0;
+        }
+
+        .dd-app-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .dd-app-sep { color: var(--border-strong); }
+
+        .dd-app-top-left .dd-app-sub {
+            font-weight: 400;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dd-app-period {
+            padding: 3px 9px;
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            font-size: 11.5px;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .dd-app-body { padding: 18px 16px 14px; }
+
+        .dd-app-sum {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dd-app-sum-item {
+            padding: 0 14px;
+            border-left: 1px solid var(--border);
+            min-width: 0;
+        }
+        .dd-app-sum-item:first-child { padding-left: 0; border-left: 0; }
+        .dd-app-sum-item:last-child { padding-right: 0; }
+
+        .dd-app-sum-label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        .dd-app-sum-val {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: -.01em;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .dd-app-sum-item--accent .dd-app-sum-val { color: var(--accent); }
+
+        .dd-app-chart { padding-top: 16px; }
+
+        .dd-app-chart-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .dd-app-chart-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .dd-app-chart-note {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .dd-app-bars {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            align-items: end;
+            gap: 8px;
+            height: 88px;
+            border-bottom: 1px solid var(--border);
+            background-image: linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 100% 33.3333%;
+        }
+
+        .dd-app-bar {
+            display: block;
+            border-radius: 3px 3px 0 0;
+            background: var(--bar-fill);
+        }
+        .dd-app-bar:nth-child(1) { height: 38%; }
+        .dd-app-bar:nth-child(2) { height: 54%; }
+        .dd-app-bar:nth-child(3) { height: 46%; }
+        .dd-app-bar:nth-child(4) { height: 70%; }
+        .dd-app-bar:nth-child(5) { height: 60%; }
+        .dd-app-bar:nth-child(6) { height: 86%; background: var(--accent); }
+        .dd-app-bar:nth-child(7) { height: 64%; }
+
+        .dd-app-days {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .dd-app-days span {
+            text-align: center;
+            font-size: 10.5px;
+            color: var(--muted);
+        }
+
+        .dd-app-tx {
+            margin-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .dd-app-tx li {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .dd-app-tx li:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+        .dd-app-tx-name {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dd-app-tx-meta {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .dd-app-tx-amt {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .dd-app-tx-amt.is-in { color: var(--pos); }
+
+        /* ============================================================
+           SECTION
+           ============================================================ */
+        .dd-section {
+            padding: clamp(64px, 7vw, 104px) 0;
+            scroll-margin-top: calc(var(--header-h) + 24px);
+        }
+
+        .dd-section--alt {
+            background: var(--bg-alt);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dd-head {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+            align-items: end;
+            gap: 16px 64px;
+            margin-bottom: 48px;
+        }
+
+        .dd-h2 {
+            margin-top: 14px;
+            font-family: var(--font-display);
+            font-size: clamp(25px, 2.8vw, 34px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -.02em;
+            color: var(--text);
+        }
+
+        .dd-lead {
+            max-width: 46ch;
+            font-size: 14.8px;
+            line-height: 1.75;
+            color: var(--muted);
+        }
+
+        /* ============================================================
+           FEATURES
+           ============================================================ */
+        .dd-features {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 32px;
+        }
+
+        .dd-feature {
+            grid-column: span 3;
+            border-top: 1px solid var(--border-strong);
+            padding-top: 20px;
+            min-width: 0;
+        }
+        .dd-feature--wide { grid-column: span 6; }
+
+        .dd-feature-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            margin-bottom: 16px;
+            border-radius: var(--r-sm);
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .dd-feature h3 {
+            margin-bottom: 8px;
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -.01em;
+            color: var(--text);
+        }
+
+        .dd-feature p {
+            font-size: 13.8px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        /* ============================================================
+           STEPS
+           ============================================================ */
+        .dd-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 32px;
+        }
+
+        .dd-step {
+            position: relative;
+            border-top: 1px solid var(--border-strong);
+            padding-top: 20px;
+            min-width: 0;
+        }
+
+        .dd-step::before {
+            content: "";
+            position: absolute;
+            top: -3px;
+            left: 0;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .dd-step-num {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .dd-step h3 {
+            margin-bottom: 8px;
+            font-family: var(--font-display);
+            font-size: 15.5px;
+            font-weight: 700;
+            letter-spacing: -.01em;
+            color: var(--text);
+        }
+
+        .dd-step p {
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        /* ============================================================
+           ABOUT / BENEFITS
+           ============================================================ */
+        .dd-about {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(32px, 5vw, 72px);
+            align-items: start;
+        }
+
+        .dd-about-copy p {
+            max-width: 52ch;
+            margin-top: 16px;
+            font-size: 14.8px;
+            line-height: 1.75;
+            color: var(--muted);
+        }
+
+        .dd-about-copy .dd-btn { margin-top: 26px; }
+
+        .dd-benefits {
+            display: grid;
+            gap: 0;
+        }
+
+        .dd-benefits li {
+            display: grid;
+            grid-template-columns: 24px minmax(0, 1fr);
+            gap: 14px;
+            padding: 18px 0;
+            border-top: 1px solid var(--border);
+        }
+        .dd-benefits li:last-child { border-bottom: 1px solid var(--border); }
+
+        .dd-benefits .dd-icon {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            color: var(--accent);
+        }
+
+        .dd-benefits h3 {
+            margin-bottom: 4px;
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -.01em;
+            color: var(--text);
+        }
+
+        .dd-benefits p {
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        /* ============================================================
+           CTA
+           ============================================================ */
+        .dd-cta {
+            padding: clamp(56px, 6vw, 84px) 0;
+            background: var(--bg-alt);
+            border-top: 1px solid var(--border);
+        }
+
+        .dd-cta-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 28px 48px;
+        }
+
+        .dd-cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(24px, 3vw, 32px);
+            font-weight: 700;
+            line-height: 1.22;
+            letter-spacing: -.02em;
+            color: var(--text);
+        }
+
+        .dd-cta p {
+            margin-top: 14px;
+            max-width: 52ch;
+            font-size: 14.8px;
+            line-height: 1.75;
+            color: var(--muted);
+        }
+
+        .dd-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .dd-footer {
+            padding: 56px 0 24px;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .dd-footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 36px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dd-footer-brand p {
+            max-width: 34ch;
+            margin-top: 16px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        .dd-footer-col h4 {
+            margin-bottom: 14px;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .dd-footer-col a {
+            display: block;
+            padding: 5px 0;
+            font-size: 13px;
+            color: var(--muted);
+            transition: color .15s ease;
+        }
+        .dd-footer-col a:hover { color: var(--accent); }
+
+        .dd-footer-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 20px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1040px) {
+            .dd-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .dd-feature,
+            .dd-feature--wide { grid-column: span 1; }
+        }
+
+        @media (max-width: 960px) {
+            :root { --header-h: 60px; }
+
+            .dd-nav { display: none; }
+            .dd-header-actions > .dd-btn { display: none; }
+            .dd-menu-btn { display: inline-flex; }
+
+            .dd-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+            .dd-hero-copy { max-width: 620px; }
+
+            .dd-head {
+                grid-template-columns: 1fr;
+                gap: 14px;
+                margin-bottom: 36px;
+            }
+            .dd-lead { max-width: 56ch; }
+
+            .dd-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+            .dd-about { grid-template-columns: 1fr; }
+
+            .dd-cta-inner { grid-template-columns: 1fr; }
+            .dd-cta-actions { justify-content: flex-start; }
+
+            .dd-footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .dd-container { width: calc(100% - 32px); }
+
+            .dd-features { grid-template-columns: 1fr; gap: 28px; }
+            .dd-steps { grid-template-columns: 1fr; gap: 28px; }
+
+            .dd-hero-actions { flex-direction: column; align-items: stretch; }
+            .dd-hero-actions .dd-btn { width: 100%; }
+
+            .dd-cta-actions { flex-direction: column; align-items: stretch; }
+            .dd-cta-actions .dd-btn { width: 100%; }
+
+            .dd-footer-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 560px) {
+            .dd-app-top { padding: 10px 12px; }
+            .dd-app-body { padding: 14px 12px 12px; }
+
+            .dd-app-sum-item { padding: 0 8px; }
+            .dd-app-sum-label { font-size: 10.5px; }
+            .dd-app-sum-val { font-size: 11.5px; letter-spacing: -.02em; }
+
+            .dd-app-bars { height: 72px; gap: 6px; }
+            .dd-app-days { gap: 6px; }
+            .dd-app-days span { font-size: 9.5px; }
+
+            .dd-app-tx-name { font-size: 12px; }
+            .dd-app-tx-amt { font-size: 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SVG ICON SPRITE -->
+    <svg class="dd-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+        <symbol id="i-ledger" viewBox="0 0 24 24">
+            <path d="M7 3.75h9.5A1.75 1.75 0 0 1 18.25 5.5v13A1.75 1.75 0 0 1 16.5 20.25H7A1.75 1.75 0 0 1 5.25 18.5v-13A1.75 1.75 0 0 1 7 3.75Z"/>
+            <path d="M8.75 8.25h6.5"/>
+            <path d="M8.75 11.75h6.5"/>
+            <path d="M8.75 15.25h3.5"/>
+        </symbol>
+        <symbol id="i-swap" viewBox="0 0 24 24">
+            <path d="M6.5 8.25h10.75"/>
+            <path d="m14.5 5.5 2.75 2.75L14.5 11"/>
+            <path d="M17.5 15.75H6.75"/>
+            <path d="m9.5 13 2.75 2.75L9.5 18.5"/>
+        </symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24">
+            <path d="M3.5 12.5h3.25l2.25-6 3.5 12 2.5-6h5.5"/>
+        </symbol>
+        <symbol id="i-report" viewBox="0 0 24 24">
+            <path d="M7.5 3.75h6.25l4.5 4.5v11A1.75 1.75 0 0 1 16.5 21h-9A1.75 1.75 0 0 1 5.75 19.25V5.5A1.75 1.75 0 0 1 7.5 3.75Z"/>
+            <path d="M13.75 3.75v4.5h4.5"/>
+            <path d="M9 13.25h6"/>
+            <path d="M9 16.5h3.5"/>
+        </symbol>
+        <symbol id="i-history" viewBox="0 0 24 24">
+            <path d="M4.75 12a7.25 7.25 0 1 0 2.2-5.2"/>
+            <path d="M4.5 4.75v3.5h3.5"/>
+            <path d="M12 8.25v4.25l3 1.75"/>
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+            <path d="M12 3.25 5.5 5.9v5.2c0 4.05 2.7 7.35 6.5 9.15 3.8-1.8 6.5-5.1 6.5-9.15V5.9L12 3.25Z"/>
+            <path d="m9.3 12.1 1.9 1.9 3.5-3.7"/>
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="m5.5 12.5 4.2 4.2L18.5 7.5"/>
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24">
+            <path d="M4.5 12h15"/>
+            <path d="m13.5 6 6 6-6 6"/>
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M12 11v5"/>
+            <path d="M12 8h.01"/>
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 3v2"/>
+            <path d="M12 19v2"/>
+            <path d="M3 12h2"/>
+            <path d="M19 12h2"/>
+            <path d="m5.6 5.6 1.4 1.4"/>
+            <path d="m17 17 1.4 1.4"/>
+            <path d="m18.4 5.6-1.4 1.4"/>
+            <path d="m7 17-1.4 1.4"/>
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+            <path d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.5 8.5 0 1 0 10.85 10.85Z"/>
+        </symbol>
+    </svg>
+
+    <a class="dd-skip" href="#main">Lewati ke konten utama</a>
+
+    <!-- ============================================================
+         HEADER
+         ============================================================ -->
+    <header class="dd-header">
+        <div class="dd-container dd-header-inner">
+
+            <a class="dd-brand" href="/" aria-label="DapurDana — beranda">
+                <svg class="dd-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                    <g fill="#1677FF">
+                        <circle cx="10.5" cy="13" r="5"/>
+                        <circle cx="16" cy="10.4" r="5.6"/>
+                        <circle cx="21.5" cy="13" r="5"/>
+                        <rect x="10.5" y="12.6" width="11" height="7.9"/>
+                    </g>
+                    <rect x="10" y="22" width="12" height="5" rx="1.2" fill="#1677FF"/>
+                    <g fill="#FFFFFF">
+                        <rect x="13" y="23.6" width="1" height="1.8" rx=".5"/>
+                        <rect x="15.5" y="23.6" width="1" height="1.8" rx=".5"/>
+                        <rect x="18" y="23.6" width="1" height="1.8" rx=".5"/>
+                    </g>
+                </svg>
+                <span class="dd-brand-text">Dapur<span class="dd-brand-dana">Dana</span></span>
+            </a>
+
+            <nav class="dd-nav" aria-label="Navigasi utama">
+                <a class="dd-nav-link" href="/#beranda">
+                    <i class="bi bi-house-door" aria-hidden="true"></i>
+                    <span>Beranda</span>
+                </a>
+                <a class="dd-nav-link" href="/#fitur">
+                    <i class="bi bi-grid" aria-hidden="true"></i>
+                    <span>Fitur</span>
+                </a>
+                <a class="dd-nav-link" href="/#cara-kerja">
+                    <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                    <span>Cara Kerja</span>
+                </a>
+                <a class="dd-nav-link" href="/#tentang">
+                    <i class="bi bi-info-circle" aria-hidden="true"></i>
+                    <span>Tentang Kami</span>
+                </a>
+            </nav>
+
+            <div class="dd-header-actions">
+                <button class="dd-theme-toggle" id="ddThemeToggle" type="button"
+                        aria-label="Aktifkan mode terang" aria-pressed="false"
+                        title="Ganti tema">
+                    <i class="bi bi-sun-fill dd-ic-sun" aria-hidden="true"></i>
+                    <i class="bi bi-moon-stars-fill dd-ic-moon" aria-hidden="true"></i>
+                </button>
+
+                <a class="dd-btn dd-btn-ghost" href="/login">Masuk</a>
+                <a class="dd-btn dd-btn-primary" href="/register">Daftar</a>
+
+                <button class="dd-menu-btn" id="ddMenuBtn" type="button"
+                        aria-label="Buka menu navigasi" aria-expanded="false"
+                        aria-controls="ddMobileMenu">
+                    <i class="bi bi-list" id="ddMenuIcon" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="dd-mobile" id="ddMobileMenu">
+            <div class="dd-container">
+                <nav class="dd-mobile-nav" aria-label="Navigasi mobile">
+                    <a class="dd-mobile-link" href="/#beranda">
+                        <i class="bi bi-house-door" aria-hidden="true"></i>
+                        <span>Beranda</span>
+                    </a>
+                    <a class="dd-mobile-link" href="/#fitur">
+                        <i class="bi bi-grid" aria-hidden="true"></i>
+                        <span>Fitur</span>
+                    </a>
+                    <a class="dd-mobile-link" href="/#cara-kerja">
+                        <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                        <span>Cara Kerja</span>
+                    </a>
+                    <a class="dd-mobile-link" href="/#tentang">
+                        <i class="bi bi-info-circle" aria-hidden="true"></i>
+                        <span>Tentang Kami</span>
+                    </a>
+                </nav>
+                <div class="dd-mobile-actions">
+                    <a class="dd-btn dd-btn-ghost" href="/login">Masuk</a>
+                    <a class="dd-btn dd-btn-primary" href="/register">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- ============================================================
+             HERO
+             ============================================================ -->
+        <section class="dd-hero" id="beranda">
+            <div class="dd-container dd-hero-grid">
+
+                <div class="dd-hero-copy">
+                    <span class="dd-eyebrow">Pembukuan Digital untuk UMKM Katering</span>
+
+                    <h1 class="dd-hero-title">
+                        Kelola keuangan usaha katering
+                        <span>dengan lebih terstruktur</span>.
+                    </h1>
+
+                    <p class="dd-hero-lead">
+                        DapurDana membantu bisnis katering mencatat transaksi,
+                        memantau arus kas, dan menyusun laporan keuangan
+                        dalam satu platform digital yang mudah digunakan.
+                    </p>
+
+                    <div class="dd-hero-actions">
+                        <a class="dd-btn dd-btn-primary dd-btn-lg" href="/register">
+                            <span>Mulai Kelola Keuangan</span>
+                            <svg class="dd-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                        </a>
+                        <a class="dd-btn dd-btn-ghost dd-btn-lg" href="/#fitur">
+                            <span>Pelajari Fitur</span>
+                        </a>
+                    </div>
+
+                    <p class="dd-hero-note">
+                        <svg class="dd-icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                        <span>DapurDana bukan bank atau lembaga pemberi pinjaman. Keputusan pembiayaan sepenuhnya berada pada lembaga pembiayaan.</span>
+                    </p>
+                </div>
+
+                <!-- DASHBOARD PREVIEW -->
+                <div class="dd-app" role="img"
+                     aria-label="Pratinjau dashboard DapurDana: pemasukan Rp38.200.000, pengeluaran Rp13.350.000, saldo Rp24.850.000, grafik arus kas tujuh hari, dan daftar transaksi terbaru.">
+
+                    <div class="dd-app-top" aria-hidden="true">
+                        <span class="dd-app-top-left">
+                            <span class="dd-app-dot"></span>
+                            <span>DapurDana</span>
+                            <span class="dd-app-sep">/</span>
+                            <span class="dd-app-sub">Ringkasan Usaha</span>
+                        </span>
+                        <span class="dd-app-period">Desember 2026</span>
+                    </div>
+
+                    <div class="dd-app-body" aria-hidden="true">
+
+                        <div class="dd-app-sum">
+                            <div class="dd-app-sum-item">
+                                <span class="dd-app-sum-label">Pemasukan</span>
+                                <strong class="dd-app-sum-val">Rp38.200.000</strong>
+                            </div>
+                            <div class="dd-app-sum-item">
+                                <span class="dd-app-sum-label">Pengeluaran</span>
+                                <strong class="dd-app-sum-val">Rp13.350.000</strong>
+                            </div>
+                            <div class="dd-app-sum-item dd-app-sum-item--accent">
+                                <span class="dd-app-sum-label">Saldo</span>
+                                <strong class="dd-app-sum-val">Rp24.850.000</strong>
+                            </div>
+                        </div>
+
+                        <div class="dd-app-chart">
+                            <div class="dd-app-chart-head">
+                                <span class="dd-app-chart-title">Arus Kas</span>
+                                <span class="dd-app-chart-note">7 hari terakhir</span>
+                            </div>
+                            <div class="dd-app-bars">
+                                <span class="dd-app-bar"></span>
+                                <span class="dd-app-bar"></span>
+                                <span class="dd-app-bar"></span>
+                                <span class="dd-app-bar"></span>
+                                <span class="dd-app-bar"></span>
+                                <span class="dd-app-bar"></span>
+                                <span class="dd-app-bar"></span>
+                            </div>
+                            <div class="dd-app-days">
+                                <span>Sen</span><span>Sel</span><span>Rab</span>
+                                <span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+                            </div>
+                        </div>
+
+                        <ul class="dd-app-tx">
+                            <li>
+                                <span>
+                                    <span class="dd-app-tx-name">Katering kantor — 40 pax</span>
+                                    <span class="dd-app-tx-meta">Pemasukan · 12 Des</span>
+                                </span>
+                                <span class="dd-app-tx-amt is-in">+Rp4.500.000</span>
+                            </li>
+                            <li>
+                                <span>
+                                    <span class="dd-app-tx-name">Belanja bahan baku</span>
+                                    <span class="dd-app-tx-meta">Pengeluaran · 12 Des</span>
+                                </span>
+                                <span class="dd-app-tx-amt">−Rp1.250.000</span>
+                            </li>
+                            <li>
+                                <span>
+                                    <span class="dd-app-tx-name">Uang muka pesanan</span>
+                                    <span class="dd-app-tx-meta">Pemasukan · 11 Des</span>
+                                </span>
+                                <span class="dd-app-tx-amt is-in">+Rp3.000.000</span>
+                            </li>
+                            <li>
+                                <span>
+                                    <span class="dd-app-tx-name">Operasional dapur</span>
+                                    <span class="dd-app-tx-meta">Pengeluaran · 11 Des</span>
+                                </span>
+                                <span class="dd-app-tx-amt">−Rp780.000</span>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================================
+             FITUR
+             ============================================================ -->
+        <section class="dd-section" id="fitur">
+            <div class="dd-container">
+
+                <div class="dd-head">
+                    <div>
+                        <span class="dd-eyebrow">Fitur</span>
+                        <h2 class="dd-h2">Semua yang dibutuhkan untuk mencatat keuangan usaha katering</h2>
+                    </div>
+                    <p class="dd-lead">
+                        Dari pencatatan harian sampai laporan bulanan, data keuangan usaha
+                        Anda tersusun dalam satu alur yang mudah ditelusuri kembali.
+                    </p>
+                </div>
+
+                <div class="dd-features">
+
+                    <article class="dd-feature dd-feature--wide">
+                        <span class="dd-feature-icon">
+                            <svg class="dd-icon" aria-hidden="true"><use href="#i-ledger"></use></svg>
+                        </span>
+                        <h3>Pembukuan Digital</h3>
+                        <p>Catat pemasukan dan pengeluaran usaha dalam satu sistem. Setiap transaksi memiliki kategori, tanggal, metode pembayaran, dan keterangan yang jelas sehingga mudah diperiksa kembali.</p>
+                    </article>
+
+                    <article class="dd-feature dd-feature--wide">
+                        <span class="dd-feature-icon">
+                            <svg class="dd-icon" aria-hidden="true"><use href="#i-report"></use></svg>
+                        </span>
+                        <h3>Laporan Keuangan</h3>
+                        <p>Dokumentasikan kondisi finansial usaha melalui laporan yang lebih terstruktur. Angka laporan mengacu pada transaksi yang tercatat pada periode yang dipilih.</p>
+                    </article>
+
+                    <article class="dd-feature">
+                        <span class="dd-feature-icon">
+                            <svg class="dd-icon" aria-hidden="true"><use href="#i-swap"></use></svg>
+                        </span>
+                        <h3>Manajemen Transaksi</h3>
+                        <p>Kelola dan telusuri transaksi berdasarkan tanggal, kategori, dan metode pembayaran.</p>
+                    </article>
+
+                    <article class="dd-feature">
+                        <span class="dd-feature-icon">
+                            <svg class="dd-icon" aria-hidden="true"><use href="#i-pulse"></use></svg>
+                        </span>
+                        <h3>Monitoring Keuangan</h3>
+                        <p>Pantau kondisi keuangan usaha melalui ringkasan yang mudah dipahami.</p>
+                    </article>
+
+                    <article class="dd-feature">
+                        <span class="dd-feature-icon">
+                            <svg class="dd-icon" aria-hidden="true"><use href="#i-history"></use></svg>
+                        </span>
+                        <h3>Riwayat Keuangan</h3>
+                        <p>Akses kembali catatan transaksi usaha secara sistematis kapan pun dibutuhkan.</p>
+                    </article>
+
+                    <article class="dd-feature">
+                        <span class="dd-feature-icon">
+                            <svg class="dd-icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+                        </span>
+                        <h3>Dokumentasi Usaha</h3>
+                        <p>Bangun rekam jejak keuangan digital untuk membantu transparansi saat membutuhkan pembiayaan.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             CARA KERJA
+             ============================================================ -->
+        <section class="dd-section dd-section--alt" id="cara-kerja">
+            <div class="dd-container">
+
+                <div class="dd-head">
+                    <div>
+                        <span class="dd-eyebrow">Cara Kerja</span>
+                        <h2 class="dd-h2">Empat langkah untuk mulai menata keuangan usaha</h2>
+                    </div>
+                    <p class="dd-lead">
+                        Alur sederhana yang menghubungkan operasional dapur dengan
+                        catatan keuangan yang rapi dan dapat ditelusuri.
+                    </p>
+                </div>
+
+                <ol class="dd-steps">
+                    <li class="dd-step">
+                        <span class="dd-step-num">01</span>
+                        <h3>Daftarkan Usaha</h3>
+                        <p>Buat akun dan lengkapi profil usaha katering Anda.</p>
+                    </li>
+                    <li class="dd-step">
+                        <span class="dd-step-num">02</span>
+                        <h3>Catat Transaksi</h3>
+                        <p>Masukkan pemasukan dan pengeluaran secara rutin.</p>
+                    </li>
+                    <li class="dd-step">
+                        <span class="dd-step-num">03</span>
+                        <h3>Pantau Keuangan</h3>
+                        <p>Lihat ringkasan kondisi keuangan usaha yang mudah dipahami.</p>
+                    </li>
+                    <li class="dd-step">
+                        <span class="dd-step-num">04</span>
+                        <h3>Susun Dokumentasi</h3>
+                        <p>Gunakan laporan dan riwayat transaksi sebagai dokumentasi finansial usaha.</p>
+                    </li>
+                </ol>
+
+            </div>
+        </section>
+
+        <!-- ============================================================
+             TENTANG / MANFAAT
+             ============================================================ -->
+        <section class="dd-section" id="tentang">
+            <div class="dd-container dd-about">
+
+                <div class="dd-about-copy">
+                    <span class="dd-eyebrow">Tentang DapurDana</span>
+                    <h2 class="dd-h2">Pembukuan yang rapi adalah fondasi usaha katering yang sehat</h2>
+
+                    <p>
+                        Banyak usaha katering tumbuh dari pesanan yang terus bertambah,
+                        namun catatan keuangannya masih tersebar di buku tulis, pesan
+                        chat, dan ingatan pemilik. Akibatnya kondisi usaha sulit dibaca
+                        saat dibutuhkan.
+                    </p>
+
+                    <p>
+                        DapurDana menyediakan satu tempat untuk mencatat, memantau, dan
+                        mendokumentasikan keuangan usaha katering — sehingga keputusan
+                        harian dapat diambil berdasarkan data yang benar-benar tercatat.
+                    </p>
+
+                    <a class="dd-btn dd-btn-primary dd-btn-lg" href="/register">
+                        <span>Mulai Kelola Keuangan</span>
+                        <svg class="dd-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                    </a>
+                </div>
+
+                <ul class="dd-benefits">
+                    <li>
+                        <svg class="dd-icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                        <div>
+                            <h3>Arus kas lebih transparan</h3>
+                            <p>Pemasukan dan pengeluaran tercatat konsisten sehingga kondisi usaha terlihat jelas.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <svg class="dd-icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                        <div>
+                            <h3>Keputusan berbasis data</h3>
+                            <p>Ringkasan keuangan membantu menilai biaya bahan baku, margin pesanan, dan tren pemasukan.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <svg class="dd-icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                        <div>
+                            <h3>Dokumentasi untuk pembiayaan</h3>
+                            <p>Riwayat transaksi dan laporan tersusun rapi saat usaha membutuhkan dukungan pembiayaan.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <svg class="dd-icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                        <div>
+                            <h3>Riwayat yang dapat ditelusuri</h3>
+                            <p>Setiap angka laporan dapat dikembalikan ke transaksi sumbernya untuk pemeriksaan.</p>
+                        </div>
+                    </li>
+                </ul>
+
+            </div>
+        </section>
+
+        <!-- ============================================================
+             CTA
+             ============================================================ -->
+        <section class="dd-cta" aria-labelledby="dd-cta-title">
+            <div class="dd-container dd-cta-inner">
+                <div>
+                    <h2 id="dd-cta-title">Siap menata keuangan usaha katering Anda?</h2>
+                    <p>Buat akun, lengkapi profil usaha, dan mulai catat transaksi pertama hari ini.</p>
+                </div>
+                <div class="dd-cta-actions">
+                    <a class="dd-btn dd-btn-primary dd-btn-lg" href="/register">
+                        <span>Daftar Gratis</span>
+                    </a>
+                    <a class="dd-btn dd-btn-ghost dd-btn-lg" href="/login">
+                        <span>Masuk</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+    <footer class="dd-footer">
+        <div class="dd-container">
+            <div class="dd-footer-grid">
+
+                <div class="dd-footer-brand">
+                    <a class="dd-brand" href="/" aria-label="DapurDana — beranda">
+                        <svg class="dd-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                            <g fill="#1677FF">
+                                <circle cx="10.5" cy="13" r="5"/>
+                                <circle cx="16" cy="10.4" r="5.6"/>
+                                <circle cx="21.5" cy="13" r="5"/>
+                                <rect x="10.5" y="12.6" width="11" height="7.9"/>
+                            </g>
+                            <rect x="10" y="22" width="12" height="5" rx="1.2" fill="#1677FF"/>
+                            <g fill="#FFFFFF">
+                                <rect x="13" y="23.6" width="1" height="1.8" rx=".5"/>
+                                <rect x="15.5" y="23.6" width="1" height="1.8" rx=".5"/>
+                                <rect x="18" y="23.6" width="1" height="1.8" rx=".5"/>
+                            </g>
+                        </svg>
+                        <span class="dd-brand-text">Dapur<span class="dd-brand-dana">Dana</span></span>
+                    </a>
+                    <p>Platform pembukuan digital untuk UMKM katering. Catat transaksi, pantau arus kas, dan susun laporan keuangan usaha dalam satu tempat.</p>
+                </div>
+
+                <div class="dd-footer-col">
+                    <h4>Produk</h4>
+                    <a href="/#fitur">Fitur</a>
+                    <a href="/#cara-kerja">Cara Kerja</a>
+                    <a href="/#tentang">Tentang Kami</a>
+                </div>
+
+                <div class="dd-footer-col">
+                    <h4>Informasi</h4>
+                    <a href="/tentang">Tentang</a>
+                    <a href="/kontak">Kontak</a>
+                    <a href="/kebijakan-privasi">Kebijakan Privasi</a>
+                    <a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>
+                </div>
+
+                <div class="dd-footer-col">
+                    <h4>Akun</h4>
+                    <a href="/login">Masuk</a>
+                    <a href="/register">Daftar</a>
+                    <a href="/lupa-password">Lupa Password</a>
+                </div>
+
+            </div>
+
+            <div class="dd-footer-bottom">
+                <span>&copy; 2026 DapurDana. Seluruh hak cipta dilindungi.</span>
+                <span>DapurDana bukan bank atau lembaga pemberi pinjaman.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ============================================================
+           THEME SWITCHER
+           ============================================================ */
+        (function () {
+            var toggle = document.getElementById('ddThemeToggle');
+            var meta = document.getElementById('ddThemeColor');
+            var root = document.documentElement;
+
+            if (!toggle) return;
+
+            function applyTheme(theme, save) {
+                var isLight = theme === 'light';
+
+                root.setAttribute('data-theme', theme);
+
+                toggle.setAttribute(
+                    'aria-label',
+                    isLight ? 'Aktifkan mode gelap' : 'Aktifkan mode terang'
+                );
+                toggle.setAttribute('aria-pressed', String(isLight));
+                toggle.setAttribute(
+                    'title',
+                    isLight ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'
+                );
+
+                if (meta) {
+                    meta.setAttribute('content', isLight ? '#FFFFFF' : '#0B1220');
+                }
+
+                if (save) {
+                    try {
+                        localStorage.setItem('dd-theme', theme);
+                    } catch (e) {
+                        /* preferensi tidak tersimpan, tema tetap berlaku */
+                    }
+                }
+            }
+
+            applyTheme(root.getAttribute('data-theme') || 'dark', false);
+
+            toggle.addEventListener('click', function () {
+                var current = root.getAttribute('data-theme');
+                applyTheme(current === 'dark' ? 'light' : 'dark', true);
+            });
+        })();
+
+        /* ============================================================
+           SCROLLSPY NAVIGASI
+           ============================================================ */
+        (function () {
+            var ids = ['beranda', 'fitur', 'cara-kerja', 'tentang'];
+            var sections = ids
+                .map(function (id) { return document.getElementById(id); })
+                .filter(Boolean);
+
+            var links = document.querySelectorAll('.dd-nav-link, .dd-mobile-link');
+            var pending = false;
+
+            if (!sections.length) return;
+
+            function update() {
+                pending = false;
+
+                var header = document.querySelector('.dd-header');
+                var line = (header ? header.getBoundingClientRect().bottom : 0) + 24;
+                var active = null;
+
+                sections.forEach(function (section) {
+                    if (section.getBoundingClientRect().top <= line) {
+                        active = section;
+                    }
+                });
+
+                links.forEach(function (link) {
+                    var href = link.getAttribute('href') || '';
+                    var hash = href.indexOf('#') !== -1 ? href.split('#')[1] : '';
+
+                    if (active && hash === active.id) {
+                        link.setAttribute('aria-current', 'location');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+            }
+
+            function schedule() {
+                if (!pending) {
+                    pending = true;
+                    window.requestAnimationFrame(update);
+                }
+            }
+
+            window.addEventListener('scroll', schedule, { passive: true });
+            window.addEventListener('resize', schedule);
+            window.addEventListener('hashchange', schedule);
+
+            update();
+        })();
+
+        /* ============================================================
+           MOBILE MENU
+           ============================================================ */
+        (function () {
+            var button = document.getElementById('ddMenuBtn');
+            var panel = document.getElementById('ddMobileMenu');
+            var icon = document.getElementById('ddMenuIcon');
+
+            if (!button || !panel) return;
+
+            function setMenu(open) {
+                if (open) {
+                    panel.classList.add('is-open');
+                    button.setAttribute('aria-expanded', 'true');
+                    button.setAttribute('aria-label', 'Tutup menu navigasi');
+                    if (icon) icon.className = 'bi bi-x-lg';
+                } else {
+                    panel.classList.remove('is-open');
+                    button.setAttribute('aria-expanded', 'false');
+                    button.setAttribute('aria-label', 'Buka menu navigasi');
+                    if (icon) icon.className = 'bi bi-list';
+                }
+            }
+
+            button.addEventListener('click', function () {
+                setMenu(!panel.classList.contains('is-open'));
+            });
+
+            panel.addEventListener('click', function (event) {
+                var link = event.target.closest ? event.target.closest('a') : null;
+                if (link) setMenu(false);
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && panel.classList.contains('is-open')) {
+                    setMenu(false);
+                    button.focus();
+                }
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!panel.classList.contains('is-open')) return;
+
+                if (!panel.contains(event.target) && !button.contains(event.target)) {
+                    setMenu(false);
+                }
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 960) setMenu(false);
+            });
+        })();
+    </script>
+
+</body>
+</html>
+{{end}}

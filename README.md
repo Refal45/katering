@@ -219,10 +219,10 @@ go mod download
 go run .
 ```
 
-7. Buka alamat lokal yang ditampilkan oleh aplikasi di terminal. Jika aplikasi menggunakan port `8080`, buka:
+7. Buka alamat lokal yang ditampilkan oleh aplikasi di terminal. DapurDana menggunakan port `8081` agar tidak bertabrakan dengan Kopi Kita yang menggunakan port `8080`:
 
 ```text
-http://localhost:8080
+http://localhost:8081
 ```
 
 > Port dan cara konfigurasi aktual mengikuti implementasi `main.go` dan `database/koneksi.go`.

@@ -1,47 +1,41 @@
 package publik
 
-import "time"
-
-// =============================================================================
-// Produk — representasi satu baris tabel `produk` beserta nama kategori
-// hasil JOIN dengan tabel `kategori`.
-// =============================================================================
-type Produk struct {
-	ID           int
-	PenjualID    int
-	KategoriID   int
-	NamaProduk   string
-	Deskripsi    string
-	Harga        float64
-	Stok         int
-	Gambar       string
-	Status       string // 'aktif' | 'nonaktif'
-	NamaKategori string
-	CreatedAt    time.Time
-	UpdatedAt    time.Time
+type Feature struct {
+	Icon        string
+	Title       string
+	Description string
 }
 
-// =============================================================================
-// Kategori — representasi satu baris tabel `kategori`.
-// =============================================================================
-type Kategori struct {
-	ID           int
-	NamaKategori string
-	CreatedAt    time.Time
-	UpdatedAt    time.Time
+type Statistic struct {
+	Value string
+	Label string
 }
 
-// =============================================================================
-// PesanKontak — representasi satu baris tabel `pesan_kontak`.
-// =============================================================================
-type PesanKontak struct {
-	ID           int
-	NamaLengkap  string
-	Email        string
-	NomorTelepon string
-	Topik        string
-	Pesan        string
-	Status       string // 'baru' | 'dibaca' | 'dibalas'
-	CreatedAt    time.Time
-	UpdatedAt    time.Time
+type Step struct {
+	Number      int
+	Title       string
+	Description string
+}
+
+type FAQ struct {
+	Question string
+	Answer   string
+}
+
+type Testimonial struct {
+	Name     string
+	Business string
+	Message  string
+	Avatar   string
+}
+
+type PublicPageData struct {
+	Title        string
+	Description  string
+	ActivePage   string
+	Statistics   []Statistic
+	Features     []Feature
+	Steps        []Step
+	FAQs         []FAQ
+	Testimonials []Testimonial
 }

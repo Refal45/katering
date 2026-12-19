@@ -1,0 +1,1226 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{.Title}} | DapurDana</title>
+    <meta name="description" content="{{.Description}}">
+
+    <link rel="icon" type="image/png" href="/static/favicon-dapurdana.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #16845b;
+            --green-dark: #106b49;
+            --green-light: #e9f7f0;
+            --dark: #17251f;
+            --muted: #718078;
+            --border: #e8eee9;
+            --white: #ffffff;
+            --background: #f8fbf9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1140px, 90%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 21px;
+            letter-spacing: -1px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--green);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+        }
+
+        .brand span:last-child {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #59675f;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--green);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: .2s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-outline {
+            border-color: var(--border);
+            background: white;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 90px 0 85px;
+            background:
+                radial-gradient(circle at 85% 20%, #e4f5eb 0, transparent 28%),
+                linear-gradient(180deg, #fbfefc 0%, #ffffff 100%);
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            border-radius: 30px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+        }
+
+        .hero h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(38px, 5vw, 58px);
+            line-height: 1.16;
+            letter-spacing: -2.5px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero-description {
+            max-width: 510px;
+            font-size: 16px;
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .hero-note {
+            margin-top: 25px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 410px;
+            display: grid;
+            place-items: center;
+        }
+
+        .visual-card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 27px;
+            box-shadow: 0 25px 70px rgba(28, 87, 57, .12);
+            position: relative;
+            z-index: 2;
+        }
+
+        .visual-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .visual-header strong {
+            font-size: 15px;
+        }
+
+        .status {
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 30px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .balance-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .balance {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 5px 0 20px;
+            letter-spacing: -1px;
+        }
+
+        .chart {
+            height: 110px;
+            display: flex;
+            align-items: end;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+            padding: 0 8px;
+        }
+
+        .bar {
+            flex: 1;
+            background: #bce7d0;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .bar:nth-child(1) { height: 35%; }
+        .bar:nth-child(2) { height: 55%; }
+        .bar:nth-child(3) { height: 43%; }
+        .bar:nth-child(4) { height: 75%; }
+        .bar:nth-child(5) { height: 60%; }
+        .bar:nth-child(6) { height: 90%; background: var(--green); }
+        .bar:nth-child(7) { height: 78%; }
+
+        .visual-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 17px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 14px 17px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.07);
+            font-size: 12px;
+            z-index: 3;
+        }
+
+        .floating-card strong {
+            display: block;
+            font-size: 15px;
+            color: var(--green);
+        }
+
+        .float-one {
+            top: 25px;
+            right: -15px;
+        }
+
+        .float-two {
+            bottom: 20px;
+            left: -20px;
+        }
+
+        /* STATISTICS */
+        .statistics {
+            padding: 35px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .stat-value {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--green);
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* GENERAL SECTION */
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .section-tag {
+            color: var(--green);
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(28px, 4vw, 38px);
+            line-height: 1.3;
+            letter-spacing: -1.3px;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* FEATURES */
+        .features {
+            background: var(--background);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 27px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            transition: .2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(20, 80, 48, .07);
+            border-color: #b9dfca;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: var(--green-light);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* STEPS */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step-card {
+            padding: 25px;
+            border-left: 2px solid #c9e9d7;
+        }
+
+        .step-number {
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .step-card h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .step-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* TESTIMONIAL */
+        .testimonials {
+            background: var(--background);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .quote {
+            color: var(--green);
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .testimonial-message {
+            font-size: 13px;
+            color: #58665e;
+            line-height: 1.8;
+            margin: 10px 0 22px;
+        }
+
+        .testimonial-person {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--green-light);
+            color: var(--green);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        .person-name {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .person-business {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* FAQ */
+        .faq-list {
+            max-width: 780px;
+            margin: auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+
+        .faq-item summary {
+            cursor: pointer;
+            list-style: none;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: '+';
+            color: var(--green);
+            font-size: 20px;
+        }
+
+        .faq-item[open] summary::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            padding-top: 13px;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 70px 0;
+            background: var(--green-dark);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(27px, 4vw, 38px);
+            margin-bottom: 13px;
+        }
+
+        .cta p {
+            color: #d1e9dc;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--green-dark);
+        }
+
+        .cta .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 55px 0 25px;
+            background: #13251c;
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+        }
+
+        .footer-description {
+            max-width: 330px;
+            color: #a9b9af;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        .footer h4 {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: #a9b9af;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid #304238;
+            padding-top: 22px;
+            color: #91a399;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                min-height: 370px;
+            }
+
+            .feature-grid,
+            .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .nav-inner {
+                min-height: 68px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                width: 100%;
+                padding: 20px 5%;
+                background: white;
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-actions .btn-outline {
+                display: none;
+            }
+
+            .nav-actions .btn {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 65px 0 55px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .hero-visual {
+                min-height: 330px;
+            }
+
+            .visual-card {
+                padding: 20px;
+            }
+
+            .float-one {
+                right: 0;
+            }
+
+            .float-two {
+                left: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-value {
+                font-size: 25px;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .feature-grid,
+            .steps-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .brand {
+                font-size: 18px;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-inner">
+
+            <a href="/" class="brand">
+                <span class="brand-icon">D</span>
+                <span>Dapur<span>Dana</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="/" class="active">Beranda</a>
+                <a href="/tentang">Tentang</a>
+                <a href="#fitur">Fitur</a>
+                <a href="#cara-kerja">Cara Kerja</a>
+                <a href="#faq">FAQ</a>
+                <a href="/kontak">Kontak</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/login" class="btn btn-outline">Masuk</a>
+                <a href="/register" class="btn btn-primary">Daftar Gratis</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Buka menu" aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        Pembukuan Digital untuk UMKM Katering
+                    </div>
+
+                    <h1>
+                        Kelola Keuangan Bisnis,
+                        <span>Bangun Masa Depan.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        DapurDana membantu pelaku usaha katering mencatat
+                        pemasukan, pengeluaran, pesanan, dan menyusun laporan
+                        keuangan digital yang lebih terstruktur sebagai
+                        pendukung akses pembiayaan usaha.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="/register" class="btn btn-primary">
+                            Mulai Sekarang →
+                        </a>
+
+                        <a href="#cara-kerja" class="btn btn-outline">
+                            Pelajari Cara Kerja
+                        </a>
+                    </div>
+
+                    <p class="hero-note">
+                        ✓ Pencatatan lebih teratur
+                        &nbsp;&nbsp; ✓ Laporan lebih transparan
+                    </p>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="floating-card float-one">
+                        <span>Catatan keuangan</span>
+                        <strong>Lebih Terstruktur</strong>
+                    </div>
+
+                    <div class="visual-card">
+
+                        <div class="visual-header">
+                            <strong>Ringkasan Keuangan</strong>
+                            <span class="status">Ilustrasi</span>
+                        </div>
+
+                        <div class="balance-label">
+                            Pantau kondisi usaha
+                        </div>
+
+                        <div class="balance">
+                            Keuangan Usaha
+                        </div>
+
+                        <div class="chart">
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                        </div>
+
+                        <div class="visual-footer">
+                            <span>Contoh visualisasi</span>
+                            <span>DapurDana</span>
+                        </div>
+
+                    </div>
+
+                    <div class="floating-card float-two">
+                        <span>Dokumentasi usaha</span>
+                        <strong>Siap Lebih Transparan</strong>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="statistics">
+            <div class="container stats-grid">
+
+                {{range .Statistics}}
+                <div class="stat-item">
+                    <div class="stat-value">{{.Value}}</div>
+                    <div class="stat-label">{{.Label}}</div>
+                </div>
+                {{end}}
+
+            </div>
+        </section>
+
+
+        <!-- FEATURES -->
+        <section class="section features" id="fitur">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">Fitur Utama</span>
+                    <h2>Semua kebutuhan pencatatan usaha dalam satu platform</h2>
+                    <p>
+                        Kelola aktivitas keuangan usaha katering dengan
+                        sistem digital yang lebih praktis dan terorganisir.
+                    </p>
+                </div>
+
+                <div class="feature-grid">
+
+                    {{range .Features}}
+                    <article class="feature-card">
+                        <div class="feature-icon">{{.Icon}}</div>
+                        <h3>{{.Title}}</h3>
+                        <p>{{.Description}}</p>
+                    </article>
+                    {{else}}
+                    <article class="feature-card">
+                        <div class="feature-icon">📒</div>
+                        <h3>Pembukuan Digital</h3>
+                        <p>Catat pemasukan dan pengeluaran usaha secara terstruktur.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Laporan Keuangan</h3>
+                        <p>Pantau kondisi keuangan melalui laporan usaha.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🤝</div>
+                        <h3>Akses Pembiayaan</h3>
+                        <p>Siapkan dokumentasi keuangan untuk mendukung pengajuan pembiayaan.</p>
+                    </article>
+                    {{end}}
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="section" id="cara-kerja">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">Cara Kerja</span>
+                    <h2>Mulai dari pencatatan hingga laporan usaha</h2>
+                    <p>
+                        Langkah sederhana untuk membangun dokumentasi
+                        keuangan usaha yang lebih baik.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+
+                    {{range .Steps}}
+                    <article class="step-card">
+                        <div class="step-number">
+                            LANGKAH {{.Number}}
+                        </div>
+                        <h3>{{.Title}}</h3>
+                        <p>{{.Description}}</p>
+                    </article>
+                    {{else}}
+                    <article class="step-card">
+                        <div class="step-number">LANGKAH 01</div>
+                        <h3>Daftarkan Usaha</h3>
+                        <p>Buat akun dan lengkapi informasi dasar usaha katering.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-number">LANGKAH 02</div>
+                        <h3>Catat Aktivitas</h3>
+                        <p>Masukkan transaksi, pemasukan, pengeluaran, dan pesanan.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-number">LANGKAH 03</div>
+                        <h3>Susun Laporan</h3>
+                        <p>Gunakan catatan keuangan untuk menyusun dokumentasi usaha.</p>
+                    </article>
+                    {{end}}
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TESTIMONIALS -->
+        {{if .Testimonials}}
+        <section class="section testimonials">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">Cerita Pengguna</span>
+                    <h2>Pengalaman bersama DapurDana</h2>
+                    <p>
+                        Kenali pengalaman pengguna dalam mengelola
+                        pencatatan usaha secara digital.
+                    </p>
+                </div>
+
+                <div class="testimonial-grid">
+
+                    {{range .Testimonials}}
+                    <article class="testimonial-card">
+
+                        <div class="quote">“</div>
+
+                        <p class="testimonial-message">
+                            {{.Message}}
+                        </p>
+
+                        <div class="testimonial-person">
+                            <div class="avatar">
+                                {{.Avatar}}
+                            </div>
+
+                            <div>
+                                <div class="person-name">{{.Name}}</div>
+                                <div class="person-business">{{.Business}}</div>
+                            </div>
+                        </div>
+
+                    </article>
+                    {{end}}
+
+                </div>
+            </div>
+        </section>
+        {{end}}
+
+
+        <!-- FAQ -->
+        <section class="section" id="faq">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">FAQ</span>
+                    <h2>Pertanyaan yang sering diajukan</h2>
+                    <p>
+                        Temukan jawaban mengenai layanan dan penggunaan DapurDana.
+                    </p>
+                </div>
+
+                <div class="faq-list">
+
+                    {{range .FAQs}}
+                    <details class="faq-item">
+                        <summary>{{.Question}}</summary>
+                        <div class="faq-answer">
+                            {{.Answer}}
+                        </div>
+                    </details>
+                    {{else}}
+                    <details class="faq-item">
+                        <summary>Apa itu DapurDana?</summary>
+                        <div class="faq-answer">
+                            DapurDana adalah platform pembukuan digital
+                            yang dirancang untuk membantu UMKM katering
+                            mengelola transaksi dan dokumentasi keuangan.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Siapa yang dapat menggunakan DapurDana?</summary>
+                        <div class="faq-answer">
+                            Pelaku usaha katering yang ingin mengelola
+                            pencatatan keuangan usahanya secara digital.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Apakah DapurDana menyediakan pinjaman?</summary>
+                        <div class="faq-answer">
+                            DapurDana membantu menyiapkan dokumentasi
+                            keuangan untuk mendukung proses pengajuan
+                            pembiayaan. Persetujuan pembiayaan tetap
+                            menjadi kewenangan lembaga pembiayaan.
+                        </div>
+                    </details>
+                    {{end}}
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CTA -->
+        <section class="cta">
+            <div class="container">
+
+                <h2>Mulai kelola keuangan usaha dengan lebih baik.</h2>
+
+                <p>
+                    Bangun catatan keuangan yang terstruktur bersama DapurDana.
+                </p>
+
+                <a href="/register" class="btn">
+                    Daftarkan Usaha Anda →
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+                    <a href="/" class="brand">
+                        <span class="brand-icon">D</span>
+                        <span style="color:white">Dapur<span>Dana</span></span>
+                    </a>
+
+                    <p class="footer-description">
+                        Platform pembukuan digital untuk membantu UMKM
+                        katering mengelola transaksi, menyusun laporan,
+                        dan membangun dokumentasi keuangan usaha.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Navigasi</h4>
+                    <div class="footer-links">
+                        <a href="/">Beranda</a>
+                        <a href="/tentang">Tentang Kami</a>
+                        <a href="/kontak">Kontak</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4>Informasi</h4>
+                    <div class="footer-links">
+                        <a href="/syarat-ketentuan">Syarat & Ketentuan</a>
+                        <a href="/kebijakan-privasi">Kebijakan Privasi</a>
+                        <a href="/login">Masuk</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © <span id="currentYear"></span> DapurDana.
+                Dibuat untuk mendukung digitalisasi UMKM katering.
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function () {
+            const isOpen = navLinks.classList.toggle('show');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.textContent = isOpen ? '×' : '☰';
+        });
+
+        navLinks.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                navLinks.classList.remove('show');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.textContent = '☰';
+            });
+        });
+
+        document.getElementById('currentYear').textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>

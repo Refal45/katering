@@ -46,6 +46,7 @@
 
             --container: 1180px;
             --header-h: 68px;
+            --bottomnav-h: 64px;
 
             --accent: #1677FF;
             --accent-hover: #0E5FD8;
@@ -82,6 +83,7 @@
             --warn-text: #F59E0B;
 
             --header-bg: rgba(11, 18, 32, .88);
+            --nav-bg: rgba(11, 18, 32, .94);
             --shadow: 0 1px 2px rgba(0, 0, 0, .30),
                       0 28px 56px -28px rgba(0, 0, 0, .70);
             --grid-line: rgba(148, 163, 184, .14);
@@ -115,6 +117,7 @@
             --warn-text: #B45309;
 
             --header-bg: rgba(255, 255, 255, .90);
+            --nav-bg: rgba(255, 255, 255, .95);
             --shadow: 0 1px 2px rgba(16, 24, 40, .04),
                       0 28px 56px -28px rgba(16, 24, 40, .18);
             --grid-line: rgba(15, 23, 42, .08);
@@ -379,76 +382,73 @@
         html[data-theme="dark"]  .dd-ic-moon { display: none; }
         html[data-theme="light"] .dd-ic-sun  { display: none; }
 
-        .dd-menu-btn {
+        /* ============================================================
+           BOTTOM NAVIGATION (MOBILE)
+           ============================================================ */
+        .dd-bottom-nav {
             display: none;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            padding: 0;
-            border: 1px solid var(--border-strong);
-            border-radius: var(--r-sm);
-            background: transparent;
-            color: var(--text);
-            font-size: 20px;
-            line-height: 1;
-            cursor: pointer;
-            transition: border-color .16s ease, color .16s ease;
-        }
-        .dd-menu-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-        /* MOBILE MENU */
-        .dd-mobile {
-            display: none;
-            position: absolute;
-            top: 100%;
+            position: fixed;
             left: 0;
             right: 0;
-            background: var(--bg);
-            border-bottom: 1px solid var(--border);
-            box-shadow: var(--shadow);
-            max-height: calc(100vh - var(--header-h));
-            overflow-y: auto;
+            bottom: 0;
+            z-index: 70;
+            background: var(--nav-bg);
+            border-top: 1px solid var(--border);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            padding-bottom: env(safe-area-inset-bottom);
+            box-shadow: 0 -10px 28px -18px rgba(0, 0, 0, .55);
         }
-        .dd-mobile.is-open { display: block; }
 
-        .dd-mobile-nav {
+        .dd-bottom-inner {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 2px;
+            max-width: 560px;
+            margin-inline: auto;
+            padding: 7px 8px 8px;
+        }
+
+        .dd-bottom-link {
             display: flex;
             flex-direction: column;
-            padding: 8px 0;
-        }
-
-        .dd-mobile-link {
-            display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 13px 4px;
-            border-bottom: 1px solid var(--border);
-            font-size: 14.5px;
+            justify-content: center;
+            gap: 3px;
+            padding: 6px 2px 5px;
+            border-radius: var(--r-sm);
+            font-size: 10.5px;
             font-weight: 500;
-            color: var(--text);
-            transition: color .15s ease;
-        }
-
-        .dd-mobile-link i {
-            font-size: 16px;
-            line-height: 1;
-            color: var(--accent);
-            width: 18px;
+            line-height: 1.15;
+            color: var(--muted);
             text-align: center;
-            flex-shrink: 0;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition: color .15s ease, background-color .15s ease;
         }
 
-        .dd-mobile-link:hover,
-        .dd-mobile-link[aria-current="location"] { color: var(--accent); }
-
-        .dd-mobile-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            padding: 16px 0 22px;
+        .dd-bottom-link i {
+            font-size: 19px;
+            line-height: 1;
+            transition: transform .15s ease;
         }
-        .dd-mobile-actions .dd-btn { width: 100%; }
+
+        .dd-bottom-link span {
+            display: block;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dd-bottom-link .dd-bi-on { display: none; }
+
+        .dd-bottom-link[aria-current="location"] {
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .dd-bottom-link[aria-current="location"] .dd-bi-on { display: inline-block; }
+        .dd-bottom-link[aria-current="location"] .dd-bi-off { display: none; }
 
         /* ============================================================
            HERO
@@ -1046,9 +1046,24 @@
         @media (max-width: 960px) {
             :root { --header-h: 60px; }
 
+            /* Header lebih ringkas di layar kecil */
+            .dd-header-inner { gap: 12px; }
             .dd-nav { display: none; }
-            .dd-header-actions > .dd-btn { display: none; }
-            .dd-menu-btn { display: inline-flex; }
+            .dd-hide-mobile { display: none !important; }
+
+            .dd-header-actions { gap: 6px; }
+            .dd-header-actions .dd-btn {
+                height: 36px;
+                padding: 0 14px;
+                font-size: 13px;
+            }
+
+            .dd-theme-toggle { width: 36px; height: 36px; }
+            .dd-theme-toggle i { font-size: 16px; }
+
+            /* Ruang untuk bottom navigation */
+            body { padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom)); }
+            .dd-bottom-nav { display: block; }
 
             .dd-hero-grid { grid-template-columns: 1fr; gap: 40px; }
             .dd-hero-copy { max-width: 620px; }
@@ -1083,6 +1098,7 @@
             .dd-cta-actions .dd-btn { width: 100%; }
 
             .dd-footer-grid { grid-template-columns: 1fr; }
+            .dd-footer { padding-bottom: 16px; }
         }
 
         @media (max-width: 560px) {
@@ -1112,6 +1128,12 @@
                 margin-inline: -29px;
             }
             .dd-brand-text { font-size: 16.5px; }
+        }
+
+        @media (max-width: 380px) {
+            .dd-bottom-link { font-size: 9.5px; }
+            .dd-bottom-link i { font-size: 17px; }
+            .dd-brand-text { font-size: 15.5px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1170,20 +1192,6 @@
             <path d="M12 11v5"/>
             <path d="M12 8h.01"/>
         </symbol>
-        <symbol id="i-sun" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 3v2"/>
-            <path d="M12 19v2"/>
-            <path d="M3 12h2"/>
-            <path d="M19 12h2"/>
-            <path d="m5.6 5.6 1.4 1.4"/>
-            <path d="m17 17 1.4 1.4"/>
-            <path d="m18.4 5.6-1.4 1.4"/>
-            <path d="m7 17-1.4 1.4"/>
-        </symbol>
-        <symbol id="i-moon" viewBox="0 0 24 24">
-            <path d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.5 8.5 0 1 0 10.85 10.85Z"/>
-        </symbol>
     </svg>
 
     <a class="dd-skip" href="#main">Lewati ke konten utama</a>
@@ -1226,41 +1234,8 @@
                     <i class="bi bi-moon-stars-fill dd-ic-moon" aria-hidden="true"></i>
                 </button>
 
-                <a class="dd-btn dd-btn-ghost" href="/login">Masuk</a>
+                <a class="dd-btn dd-btn-ghost dd-hide-mobile" href="/login">Masuk</a>
                 <a class="dd-btn dd-btn-primary" href="/register">Daftar</a>
-
-                <button class="dd-menu-btn" id="ddMenuBtn" type="button"
-                        aria-label="Buka menu navigasi" aria-expanded="false"
-                        aria-controls="ddMobileMenu">
-                    <i class="bi bi-list" id="ddMenuIcon" aria-hidden="true"></i>
-                </button>
-            </div>
-        </div>
-
-        <div class="dd-mobile" id="ddMobileMenu">
-            <div class="dd-container">
-                <nav class="dd-mobile-nav" aria-label="Navigasi mobile">
-                    <a class="dd-mobile-link" href="/#beranda">
-                        <i class="bi bi-house-door" aria-hidden="true"></i>
-                        <span>Beranda</span>
-                    </a>
-                    <a class="dd-mobile-link" href="/#fitur">
-                        <i class="bi bi-grid" aria-hidden="true"></i>
-                        <span>Fitur</span>
-                    </a>
-                    <a class="dd-mobile-link" href="/#cara-kerja">
-                        <i class="bi bi-diagram-3" aria-hidden="true"></i>
-                        <span>Cara Kerja</span>
-                    </a>
-                    <a class="dd-mobile-link" href="/#tentang">
-                        <i class="bi bi-info-circle" aria-hidden="true"></i>
-                        <span>Tentang Kami</span>
-                    </a>
-                </nav>
-                <div class="dd-mobile-actions">
-                    <a class="dd-btn dd-btn-ghost" href="/login">Masuk</a>
-                    <a class="dd-btn dd-btn-primary" href="/register">Daftar</a>
-                </div>
             </div>
         </div>
     </header>
@@ -1645,6 +1620,45 @@
         </div>
     </footer>
 
+    <!-- ============================================================
+         BOTTOM NAVIGATION (TAMPIL DI LAYAR HP)
+         ============================================================ -->
+    <nav class="dd-bottom-nav" aria-label="Navigasi bawah">
+        <div class="dd-bottom-inner">
+
+            <a class="dd-bottom-link" href="/#beranda">
+                <i class="bi bi-house-door dd-bi-off" aria-hidden="true"></i>
+                <i class="bi bi-house-door-fill dd-bi-on" aria-hidden="true"></i>
+                <span>Beranda</span>
+            </a>
+
+            <a class="dd-bottom-link" href="/#fitur">
+                <i class="bi bi-grid dd-bi-off" aria-hidden="true"></i>
+                <i class="bi bi-grid-fill dd-bi-on" aria-hidden="true"></i>
+                <span>Fitur</span>
+            </a>
+
+            <a class="dd-bottom-link" href="/#cara-kerja">
+                <i class="bi bi-diagram-3 dd-bi-off" aria-hidden="true"></i>
+                <i class="bi bi-diagram-3-fill dd-bi-on" aria-hidden="true"></i>
+                <span>Cara Kerja</span>
+            </a>
+
+            <a class="dd-bottom-link" href="/#tentang">
+                <i class="bi bi-info-circle dd-bi-off" aria-hidden="true"></i>
+                <i class="bi bi-info-circle-fill dd-bi-on" aria-hidden="true"></i>
+                <span>Tentang</span>
+            </a>
+
+            <a class="dd-bottom-link" href="/login">
+                <i class="bi bi-box-arrow-in-right dd-bi-off" aria-hidden="true"></i>
+                <i class="bi bi-box-arrow-in-right dd-bi-on" aria-hidden="true"></i>
+                <span>Masuk</span>
+            </a>
+
+        </div>
+    </nav>
+
     <script>
         /* ============================================================
            THEME SWITCHER
@@ -1693,7 +1707,7 @@
         })();
 
         /* ============================================================
-           SCROLLSPY NAVIGASI
+           SCROLLSPY NAVIGASI (desktop + bottom nav)
            ============================================================ */
         (function () {
             var ids = ['beranda', 'fitur', 'cara-kerja', 'tentang'];
@@ -1701,7 +1715,7 @@
                 .map(function (id) { return document.getElementById(id); })
                 .filter(Boolean);
 
-            var links = document.querySelectorAll('.dd-nav-link, .dd-mobile-link');
+            var links = document.querySelectorAll('.dd-nav-link, .dd-bottom-link');
             var pending = false;
 
             if (!sections.length) return;
@@ -1743,59 +1757,6 @@
             window.addEventListener('hashchange', schedule);
 
             update();
-        })();
-
-        /* ============================================================
-           MOBILE MENU
-           ============================================================ */
-        (function () {
-            var button = document.getElementById('ddMenuBtn');
-            var panel = document.getElementById('ddMobileMenu');
-            var icon = document.getElementById('ddMenuIcon');
-
-            if (!button || !panel) return;
-
-            function setMenu(open) {
-                if (open) {
-                    panel.classList.add('is-open');
-                    button.setAttribute('aria-expanded', 'true');
-                    button.setAttribute('aria-label', 'Tutup menu navigasi');
-                    if (icon) icon.className = 'bi bi-x-lg';
-                } else {
-                    panel.classList.remove('is-open');
-                    button.setAttribute('aria-expanded', 'false');
-                    button.setAttribute('aria-label', 'Buka menu navigasi');
-                    if (icon) icon.className = 'bi bi-list';
-                }
-            }
-
-            button.addEventListener('click', function () {
-                setMenu(!panel.classList.contains('is-open'));
-            });
-
-            panel.addEventListener('click', function (event) {
-                var link = event.target.closest ? event.target.closest('a') : null;
-                if (link) setMenu(false);
-            });
-
-            document.addEventListener('keydown', function (event) {
-                if (event.key === 'Escape' && panel.classList.contains('is-open')) {
-                    setMenu(false);
-                    button.focus();
-                }
-            });
-
-            document.addEventListener('click', function (event) {
-                if (!panel.classList.contains('is-open')) return;
-
-                if (!panel.contains(event.target) && !button.contains(event.target)) {
-                    setMenu(false);
-                }
-            });
-
-            window.addEventListener('resize', function () {
-                if (window.innerWidth > 960) setMenu(false);
-            });
         })();
     </script>
 
